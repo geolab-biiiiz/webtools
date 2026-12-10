@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전기차 충전요금 계산기·충전소 비교 (2026 5단계 요금) | 생활 계산기</title>
+<meta name="description" content="2026년 8월 시행 공공 충전 5단계 요금과 사업자별 회원·비회원 단가로 충전 비용, 100km 비용, 월 충전비를 계산합니다. 휘발유차와도 비교.">
+<link rel="canonical" href="https://geolab-biiiiz.github.io/webtools/ev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="전기차 충전요금 계산기·충전소 비교">
+<meta property="og:description" content="충전기 출력과 사업자별 단가로 충전비·100km 비용·월 충전비를 계산합니다.">
+<meta property="og:url" content="https://geolab-biiiiz.github.io/webtools/ev/">
+<meta property="og:site_name" content="생활 계산기">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232058d8'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'%3E%3D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전기차 충전요금 계산기·충전소 비교",
+  "url": "https://geolab-biiiiz.github.io/webtools/ev/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "기후에너지환경부 공공 충전 5단계 요금과 국내 충전 사업자 단가로 충전 비용을 계산하는 무료 도구."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"2026년 전기차 공공 충전요금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 8월 1일부터 충전기 출력별 5단계로 바뀌었습니다. 30kW 미만 완속 295.0원, 30~50kW 307.2원, 50~100kW 325.6원, 100~200kW 348.4원, 200kW 이상 초급속 393.1원(모두 kWh당)입니다."}},
+    {"@type":"Question","name":"회원과 비회원 요금은 얼마나 차이 나나요?","acceptedAnswer":{"@type":"Answer","text":"사업자마다 다르지만 차이가 큽니다. GS차지비는 회원 295~345원, 비회원 470원이고, 채비·SK일렉링크는 비회원 590원입니다. 40kWh를 충전하면 5,000~11,800원 차이가 납니다."}},
+    {"@type":"Question","name":"완속과 급속 중 어느 쪽이 싼가요?","acceptedAnswer":{"@type":"Answer","text":"공공 충전기 기준 완속이 295.0원으로 가장 쌉니다. 급속은 325.6~348.4원, 초급속은 393.1원입니다. 같은 40kWh라면 완속 11,800원, 초급속 15,724원으로 3,924원 차이가 납니다."}},
+    {"@type":"Question","name":"전기차 100km 주행에 충전비는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"전비를 5km/kWh로 보면 100km에 20kWh가 필요합니다. 공공 완속 295원이면 5,900원, 공공 급속 325.6원이면 6,512원, 비회원 590원이면 11,800원입니다. 전비는 차종과 계절에 따라 달라집니다."}},
+    {"@type":"Question","name":"테슬라 수퍼차저 요금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2026년 11월 확인 기준 테슬라 차량·회원에게 사이트별로 표시되며, 서울 김포공항 사례는 339원/kWh입니다. 혼잡 수수료가 분당 최대 500원 붙을 수 있고, 타사 차량은 별도 단가가 적용됩니다."}},
+    {"@type":"Question","name":"전기차 충전비가 휘발유차보다 얼마나 저렴한가요?","acceptedAnswer":{"@type":"Answer","text":"전비 5km/kWh, 공공 완속 295원이면 100km에 5,900원입니다. 휘발유 1,852원/L, 연비 12km/L이면 100km에 15,433원이라 약 9,500원 차이가 납니다. 위 계산기의 비교 박스에서 직접 값을 바꿔 볼 수 있습니다."}},
+    {"@type":"Question","name":"충전요금은 왜 자주 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"충전요금은 전기요금과 운영비, 법정검사비에 연동됩니다. 2026년 8월 공공 요금이 5단계로 개편됐고, 10월에는 채비 등 민간 사업자가 완속 요금을 5% 안팎 올렸습니다. 결제 전 앱과 충전기 화면의 단가가 우선입니다."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../"><span class="logo-mark">=</span>생활 계산기</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../travel/">여행 계산기</a>
+      <a href="../parking/">주차 계산기</a>
+      <a href="../ev/">충전 계산기</a>
+      <a href="../about/">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../">홈</a></li>
+        <li aria-current="page">충전 계산기</li>
+      </ol>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">전기차 충전비</span>
+      <h1>충전요금·충전소 비교, 100km 비용까지</h1>
+      <p class="lead">2026년 8월부터 공공 충전요금이 출력별 5단계로 바뀌었습니다. 내 차의 배터리와 주행거리를 넣으면 충전 1회 비용, 100km 비용, 월 충전비를 사업자별로 비교합니다. 휘발유차와도 나란히 놓고 봅니다.</p>
+      <div class="hero-meta">
+        <span>📅 요금 기준일 2026-12-09</span>
+        <span>⚡ 공공 5단계 요금 반영</span>
+        <span>📱 모바일 지원</span>
+      </div>
+    </section>
+
+    <section class="section" id="calc">
+      <div class="tool">
+        <div class="tool-head">
+          <h2>① 충전 비용 계산기</h2>
+          <p>배터리 용량과 충전 구간을 넣으면 필요한 전력량과 비용을 계산하고, 사업자별로 얼마인지 비교합니다.</p>
+        </div>
+        <div class="tool-body split">
+          <form class="field-grid" id="ev-form" novalidate>
+            <div class="field">
+              <label for="ev-cap">배터리 용량 (kWh)</label>
+              <input type="number" id="ev-cap" min="5" max="200" step="0.1" value="60" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ev-from">현재 잔량 (%)</label>
+              <input type="number" id="ev-from" min="0" max="100" step="1" value="20" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="ev-to">충전 목표 (%)</label>
+              <input type="number" id="ev-to" min="1" max="100" step="1" value="80" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="ev-eff">충전 효율 (%)</label>
+              <input type="number" id="ev-eff" min="70" max="100" step="1" value="95" inputmode="numeric">
+              <span class="hint">충전 손실을 반영합니다. 급속은 90~95% 수준으로 보면 됩니다.</span>
+            </div>
+            <div class="field">
+              <label for="ev-km">전비 (km/kWh)</label>
+              <input type="number" id="ev-km" min="1" max="15" step="0.1" value="5.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ev-month">월 주행거리 (km)</label>
+              <input type="number" id="ev-month" min="0" max="10000" step="50" value="1200" inputmode="numeric">
+            </div>
+            <div class="field wide">
+              <label for="ev-op">내가 주로 쓰는 충전기</label>
+              <select id="ev-op"></select>
+            </div>
+            <div class="field wide">
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">계산하기</button>
+              </div>
+            </div>
+          </form>
+          <div class="result" aria-live="polite">
+            <div class="result-label">충전 1회 비용</div>
+            <div class="result-value" id="ev-out">—</div>
+            <p class="result-sub" id="ev-sub">—</p>
+            <dl>
+              <div><dt>필요 전력량</dt><dd id="ev-kwh">—</dd></div>
+              <div><dt>적용 단가</dt><dd id="ev-rate">—</dd></div>
+              <div><dt>100km 비용</dt><dd id="ev-100">—</dd></div>
+              <div><dt>월 충전비</dt><dd id="ev-m">—</dd></div>
+            </dl>
+            <div class="verdict" id="ev-verdict"></div>
+            <p class="note">단가는 부가세 포함 공시 기준입니다. 실제 결제 금액은 충전기 화면·앱에 표시된 단가와 로밍 여부에 따라 달라집니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="section-head">
+        <h2>② 충전소별 이번 충전 비용</h2>
+        <p>위에서 계산한 필요 전력량 기준</p>
+      </div>
+      <div class="field" style="max-width:320px;margin-bottom:12px">
+        <label for="ev-filter">충전 속도로 보기</label>
+        <select id="ev-filter">
+          <option value="all">전체</option>
+          <option value="slow">완속·중속 (50kW 미만)</option>
+          <option value="fast">급속 (50~200kW)</option>
+          <option value="ultra">초급속 (200kW 이상)</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table id="ev-table">
+          <caption>사업자 공시 단가(2026년 8~12월 확인). 회원 단가는 무료 회원가입 기준입니다.</caption>
+          <thead>
+            <tr><th>사업자 · 충전기</th><th>출력 구간</th><th class="num">회원 단가</th><th class="num">비회원 단가</th><th class="num">이번 충전 비용(회원)</th><th>비고</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="fuel">
+      <div class="tool">
+        <div class="tool-head">
+          <h2>③ 전기차 vs 휘발유차</h2>
+          <p>같은 100km와 한 달 주행을 전기차 충전비와 휘발유 비용으로 나란히 계산합니다.</p>
+        </div>
+        <div class="tool-body split">
+          <form class="field-grid" id="fuel-form" novalidate>
+            <div class="field">
+              <label for="fuel-price">휘발유 가격 (원/L)</label>
+              <input type="number" id="fuel-price" min="500" max="5000" step="1" value="1852" inputmode="numeric">
+              <span class="hint">전국 평균(2026-12-09, 오피넷 보통휘발유 1,852원/L).</span>
+            </div>
+            <div class="field">
+              <label for="fuel-km">휘발유차 연비 (km/L)</label>
+              <input type="number" id="fuel-km" min="1" max="40" step="0.1" value="12" inputmode="decimal">
+            </div>
+          </form>
+          <div class="result">
+            <div class="result-label">100km당 차이</div>
+            <div class="result-value" id="fuel-out">—</div>
+            <p class="result-sub" id="fuel-sub">—</p>
+            <dl>
+              <div><dt>전기차 100km</dt><dd id="fuel-ev">—</dd></div>
+              <div><dt>휘발유차 100km</dt><dd id="fuel-gas">—</dd></div>
+              <div><dt>월 절약액</dt><dd id="fuel-save">—</dd></div>
+            </dl>
+            <p class="note">충전 단가는 위 ①에서 고른 충전기를 기준으로 합니다. 보험·정비·감가상각은 포함하지 않은 연료비 비교입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rates">
+      <div class="section-head">
+        <h2>2026년 충전요금 한눈에</h2>
+        <p>공식 고시·공시 기준</p>
+      </div>
+      <div class="table-wrap" style="margin-bottom:16px">
+        <table>
+          <caption>기후에너지환경부 공공 충전요금 5단계 (2026-08-01 시행, kWh당)</caption>
+          <thead><tr><th>충전기 출력</th><th class="num">개편 단가</th><th class="num">기존 단가</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>30kW 미만 (완속)</td><td class="num">295.0원</td><td class="num">324.4원</td><td>전체 충전기의 약 90%</td></tr>
+            <tr><td>30kW 이상 ~ 50kW 미만</td><td class="num">307.2원</td><td class="num">324.4원</td><td>—</td></tr>
+            <tr><td>50kW 이상 ~ 100kW 미만</td><td class="num">325.6원</td><td class="num">324.4원</td><td>—</td></tr>
+            <tr><td>100kW 이상 ~ 200kW 미만</td><td class="num">348.4원</td><td class="num">347.2원</td><td>—</td></tr>
+            <tr><td>200kW 이상 (초급속)</td><td class="num">393.1원</td><td class="num">347.2원</td><td>전체의 약 2.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>주요 민간 사업자 회원·비회원 단가 (kWh당, 2026년 8~12월 공시)</caption>
+          <thead><tr><th>사업자</th><th class="num">완속</th><th class="num">급속</th><th class="num">비회원</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>GS차지비</td><td class="num">295원</td><td class="num">325~345원</td><td class="num">470원</td><td>과금형 3kW 259원</td></tr>
+            <tr><td>볼트업 (LG U+)</td><td class="num">295원</td><td class="num">350원</td><td class="num">—</td><td>50kW 기준 두 단가</td></tr>
+            <tr><td>SK일렉링크</td><td class="num">295원</td><td class="num">391원</td><td class="num">590원</td><td>구독 요금제 별도</td></tr>
+            <tr><td>채비</td><td class="num">289원</td><td class="num">410~430원</td><td class="num">590원</td><td>2026-10 완속 5% 인상</td></tr>
+            <tr><td>E-pit</td><td class="num">—</td><td class="num">460원</td><td class="num">530원</td><td>고속도로 중심</td></tr>
+            <tr><td>테슬라 수퍼차저</td><td class="num">—</td><td class="num">339원</td><td class="num">—</td><td>테슬라·회원, 사이트별 차이</td></tr>
+            <tr><td>에버온</td><td class="num">—</td><td class="num">296원</td><td class="num">380원</td><td>—</td></tr>
+            <tr><td>이지차저</td><td class="num">—</td><td class="num">289원</td><td class="num">450원</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclosure" style="margin-top:12px">로밍 단가는 자사 단가와 다릅니다. 예를 들어 GS차지비 카드로 볼트업 충전기를 쓰면 450원, SK일렉링크는 465원입니다. 반대로 <strong>환경부 충전기는 어느 카드로 결제해도 5단계 단가</strong>가 적용됩니다.</p>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <details class="faq" open>
+        <summary>2026년 전기차 공공 충전요금은 얼마인가요?</summary>
+        <div class="faq-body"><p>2026년 8월 1일부터 충전기 출력별 5단계로 바뀌었습니다. 30kW 미만 완속 295.0원, 30~50kW 307.2원, 50~100kW 325.6원, 100~200kW 348.4원, 200kW 이상 초급속 393.1원(모두 kWh당)입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>회원과 비회원 요금은 얼마나 차이 나나요?</summary>
+        <div class="faq-body"><p>사업자마다 다르지만 차이가 큽니다. GS차지비는 회원 295~345원, 비회원 470원이고, 채비·SK일렉링크는 비회원 590원입니다. 40kWh를 충전하면 5,000~11,800원 차이가 납니다. 회원가입은 무료입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>완속과 급속 중 어느 쪽이 싼가요?</summary>
+        <div class="faq-body"><p>공공 충전기 기준 완속이 295.0원으로 가장 쌉니다. 급속은 325.6~348.4원, 초급속은 393.1원입니다. 같은 40kWh라면 완속 11,800원, 초급속 15,724원으로 3,924원 차이가 납니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>전기차 100km 주행에 충전비는 얼마인가요?</summary>
+        <div class="faq-body"><p>전비를 5km/kWh로 보면 100km에 20kWh가 필요합니다. 공공 완속 295원이면 5,900원, 공공 급속 325.6원이면 6,512원, 비회원 590원이면 11,800원입니다. 전비는 차종과 계절(히터·에어컨)에 따라 달라집니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>테슬라 수퍼차저 요금은 얼마인가요?</summary>
+        <div class="faq-body"><p>2026년 11월 확인 기준 테슬라 차량·회원에게 사이트별로 표시되며, 서울 김포공항 사례는 339원/kWh입니다. 혼잡 수수료가 분당 최대 500원 붙을 수 있고, 타사 차량은 별도 단가가 적용됩니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>전기차 충전비가 휘발유차보다 얼마나 저렴한가요?</summary>
+        <div class="faq-body"><p>전비 5km/kWh, 공공 완속 295원이면 100km에 5,900원입니다. 휘발유 1,852원/L, 연비 12km/L이면 100km에 15,433원이라 약 9,500원 차이가 납니다. 위 ③ 비교에서 값을 바꿔 볼 수 있습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>충전요금은 왜 자주 바뀌나요?</summary>
+        <div class="faq-body"><p>충전요금은 전기요금과 운영비, 법정검사비에 연동됩니다. 2026년 8월 공공 요금이 5단계로 개편됐고, 10월에는 채비 등 민간 사업자가 완속 요금을 5% 안팎 올렸습니다. 결제 전 앱과 충전기 화면의 단가가 우선입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>집에서 충전하면 더 싼가요?</summary>
+        <div class="faq-body"><p>가정용 충전은 주택용 전기요금(누진 구간)이 적용돼 공용 완속보다 낮은 구간이 많습니다. 다만 아파트 공용 충전기는 별도 계약 요금이 적용될 수 있어 관리사무소 안내를 확인해야 합니다. 이 계산기는 공용 충전기 단가만 다룹니다.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>이어서 쓰는 계산기</h2></div>
+      <div class="card-grid">
+        <a class="card" href="../parking/" style="text-decoration:none;color:inherit">
+          <div class="card-icon">🅿️</div>
+          <h3>주차요금 계산기</h3>
+          <p>충전하러 간 주차장 요금까지 함께 계산합니다.</p>
+          <span class="card-link">계산하러 가기 →</span>
+        </a>
+        <a class="card" href="../travel/" style="text-decoration:none;color:inherit">
+          <div class="card-icon">✈️</div>
+          <h3>여행 환율·공항 이동</h3>
+          <p>공항까지 교통비와 환전 수수료를 비교합니다.</p>
+          <span class="card-link">계산하러 가기 →</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong>생활 계산기</strong>
+        <div class="small">공공 요금표로 만든 무료 생활 계산기</div>
+      </div>
+      <nav aria-label="사이트 안내">
+        <a href="../about/">소개</a>
+        <a href="../privacy/">개인정보처리방침</a>
+        <a href="../terms/">이용약관</a>
+        <a href="../contact/">문의</a>
+      </nav>
+    </div>
+    <p class="footer-note">이 사이트의 계산 결과는 공개된 요금표를 바탕으로 한 참고값입니다. 실제 청구 금액은 운영기관의 현행 요금을 따릅니다. © <span data-year>2026</span> 생활 계산기.</p>
+  </div>
+</footer>
+
+<div id="cookie-banner" hidden>
+  <p>이 사이트는 언어 설정과 동의 여부를 브라우저에 저장합니다(쿠키·로컬 저장소). 향후 광고가 게재되면 Google 등 제3자가 쿠키를 사용할 수 있으며, 그때는 별도로 안내합니다.</p>
+  <button type="button" class="btn btn-primary" data-cookie-accept>확인</button>
+</div>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/ev.js"></script>
+</body>
+</html>

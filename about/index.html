@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개와 편집 원칙 | 생활 계산기</title>
+<meta name="description" content="생활 계산기가 무엇을 계산하고, 어떤 자료를 근거로 하며, 요금을 어떻게 갱신하는지 설명합니다. 광고·제휴 고지와 정정 원칙도 포함합니다.">
+<link rel="canonical" href="https://geolab-biiiiz.github.io/webtools/about/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232058d8'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'%3E%3D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../"><span class="logo-mark">=</span>생활 계산기</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../travel/">여행 계산기</a>
+      <a href="../parking/">주차 계산기</a>
+      <a href="../ev/">충전 계산기</a>
+      <a href="../about/">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol><li><a href="../">홈</a></li><li aria-current="page">소개</li></ol>
+    </nav>
+
+    <section class="hero">
+      <h1>소개와 편집 원칙</h1>
+      <p class="lead">생활 계산기는 공개된 요금표를 계산 가능한 형태로 바꾸는 작은 웹 도구 모음입니다. 무엇을 근거로 계산하는지, 무엇을 하지 않는지 적어 둡니다.</p>
+    </section>
+
+    <section class="section prose">
+      <h2>1. 무엇을 하는 사이트인가</h2>
+      <p>여행(환율·공항 이동·수하물), 주차(인천공항·서울 공영·일반 요금표), 전기차 충전요금을 계산합니다. 모든 도구는 무료이고 회원가입이 없습니다. 입력한 값은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+
+      <h2>2. 자료의 출처</h2>
+      <ul>
+        <li><strong>환율</strong>: 공개 환율 API(ExchangeRate-API 공개 엔드포인트)의 시장 중간환율을 우선 사용하고, 조회에 실패하면 2026-12-09 서울외국환중개 매매기준율(연합뉴스 고시)을 사용합니다.</li>
+        <li><strong>공항 이동</strong>: 인천국제공항·공항철도·공항리무진 공식 안내 요금(2026년 12월 확인). 택시는 거리와 통행료를 고려한 <em>추정 범위</em>로 표시합니다.</li>
+        <li><strong>수하물</strong>: 대한항공·제주항공·트리니티항공(티웨이)이 공개한 한국 출발 요금표(2026년 12월 확인). 진에어는 노선별 금액이 공개되지 않아 계산에서 제외하고 표에만 적었습니다.</li>
+        <li><strong>주차</strong>: 인천국제공항 공식 주차요금 안내, 서울특별시 주차장 설치 및 관리 조례 별표1(2026-10-01 시행).</li>
+        <li><strong>충전</strong>: 기후에너지환경부 공공 충전요금 개편안(2026-08-01 시행, 정책브리핑 원문), 주요 민간 사업자 공시 단가. 휘발유 가격은 오피넷 전국 평균(2026-12-09).</li>
+      </ul>
+
+      <h2>3. 계산 방식과 한계</h2>
+      <p>요금표에 적힌 단위(5분·15분·1시간·1일 최대)를 그대로 적용하고, 남는 시간은 안내된 방식대로 올림합니다. 적용한 단가와 기준일은 각 계산기 아래에 표시합니다.</p>
+      <p>계산 결과는 <strong>참고값</strong>입니다. 실제 금액은 다음 이유로 달라질 수 있습니다.</p>
+      <ul>
+        <li>개별 주차장은 급지 기준요금에 공시지가 변수를 곱해 요금을 정합니다.</li>
+        <li>항공사 수하물 요금은 노선·발권일·결제 통화에 따라 달라집니다.</li>
+        <li>충전 단가는 로밍 여부, 회원 등급, 할인 행사에 따라 달라집니다.</li>
+        <li>환율은 실시간으로 바뀌고, 카드사·은행은 자체 우대율을 적용합니다.</li>
+      </ul>
+
+      <h2>4. 하지 않는 것</h2>
+      <ul>
+        <li>개인정보를 수집하지 않습니다. 이름·전화번호·주소·계좌를 요구하는 입력란은 없습니다.</li>
+        <li>예약·결제를 대신하지 않습니다. 제휴 링크는 외부 사이트로 이동하며, 결제는 그 사이트에서 직접 합니다.</li>
+        <li>확인하지 못한 요금을 추측으로 채우지 않습니다. 모르는 값은 “확인 필요”로 표시합니다.</li>
+      </ul>
+
+      <h2>5. 광고와 제휴</h2>
+      <p>이 사이트는 운영 비용을 위해 향후 디스플레이 광고(Google AdSense 등)와 여행 제휴 링크를 사용할 수 있습니다. 제휴 링크에는 <strong>‘제휴’ 표시와 고지문</strong>을 붙이며, 제휴 여부는 계산 결과와 정렬에 영향을 주지 않습니다. 광고가 게재되면 개인정보처리방침에 쿠키 사용 내용을 함께 안내합니다.</p>
+
+      <h2>6. 제작 방식</h2>
+      <p>계산 로직과 설명은 공개 자료를 근거로 작성했고, 작성 과정에 AI 도구를 보조로 사용했습니다. 요금 수치와 계산식은 원문 자료와 대조해 확인했으며, 확인 날짜를 각 페이지에 표시합니다. 오류가 발견되면 근거와 함께 정정하고 정정 사실을 남깁니다.</p>
+
+      <h2>7. 정정 요청</h2>
+      <p>요금이 바뀌었거나 계산이 틀렸다면 <a href="../contact/">문의 페이지</a>의 방법으로 알려 주세요. 운영기관 공지 링크나 화면 캡처가 있으면 더 빠르게 확인할 수 있습니다.</p>
+
+      <p class="muted small">최종 갱신: 2026-12-10</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><strong>생활 계산기</strong><div class="small">공공 요금표로 만든 무료 생활 계산기</div></div>
+      <nav aria-label="사이트 안내">
+        <a href="../about/">소개</a>
+        <a href="../privacy/">개인정보처리방침</a>
+        <a href="../terms/">이용약관</a>
+        <a href="../contact/">문의</a>
+      </nav>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> 생활 계산기. 계산 결과는 참고값이며 실제 청구 금액은 운영기관 기준을 따릅니다.</p>
+  </div>
+</footer>
+
+<div id="cookie-banner" hidden>
+  <p>이 사이트는 언어 설정과 동의 여부를 브라우저에 저장합니다(쿠키·로컬 저장소). 향후 광고가 게재되면 Google 등 제3자가 쿠키를 사용할 수 있으며, 그때는 별도로 안내합니다.</p>
+  <button type="button" class="btn btn-primary" data-cookie-accept>확인</button>
+</div>
+
+<script src="../assets/js/common.js"></script>
+</body>
+</html>

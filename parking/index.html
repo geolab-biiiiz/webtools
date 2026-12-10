@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공영주차장·인천공항 주차요금 계산기 (2026 요금표) | 생활 계산기</title>
+<meta name="description" content="인천공항 단기·장기주차장, 서울 공영주차장(급지별 5분 요금), 일반 주차장 요금표를 시간으로 계산합니다. 10분 무료·일 최대·감면까지 반영.">
+<link rel="canonical" href="https://geolab-biiiiz.github.io/webtools/parking/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="공영주차장·인천공항 주차요금 계산기">
+<meta property="og:description" content="인천공항 주차, 서울 공영주차장, 일반 주차장 요금을 시간으로 계산합니다.">
+<meta property="og:url" content="https://geolab-biiiiz.github.io/webtools/parking/">
+<meta property="og:site_name" content="생활 계산기">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232058d8'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'%3E%3D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "공영주차장·인천공항 주차요금 계산기",
+  "url": "https://geolab-biiiiz.github.io/webtools/parking/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "인천국제공항 단기·장기주차장, 서울시 공영주차장, 일반 주차장의 요금을 주차 시간으로 계산하는 무료 도구."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"인천공항 장기주차장은 하루에 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"소형차 기준 시간당 1,000원, 1일 최대 9,000원입니다. 최초 10분은 무료입니다. 단기주차장은 1일 최대 24,000원이라 1박 이상이면 장기주차장이 하루 15,000원 쌉니다."}},
+    {"@type":"Question","name":"서울 공영주차장은 30분에 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"서울시 조례 별표1 기준으로 노상 1급지 5분당 500원(30분 3,000원), 2급지 250원(1,500원), 3급지 150원(900원)입니다. 노외는 1급지 400원(2,400원), 2·3급지 250·150원입니다. 다만 개별 주차장은 급지 요금에 공시지가 변수를 곱해 정하므로 실제 요금은 다를 수 있습니다."}},
+    {"@type":"Question","name":"공항버스와 장기주차 중 어느 쪽이 싼가요?","acceptedAnswer":{"@type":"Answer","text":"소형차 장기주차는 하루 9,000원, 공항버스는 편도 17,000원(왕복 34,000원)입니다. 1인 기준 3일까지는 장기주차가, 4일 이상은 공항버스가 저렴해집니다. 2인 이상이면 7일까지 장기주차가 유리합니다."}},
+    {"@type":"Question","name":"서울 공영주차장 감면은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"서울시 조례상 장애인·국가유공자는 80%, 경차·저공해차·다자녀(2자녀 이상)는 50% 감면입니다. 감면율이 다른 사유가 겹치면 높은 하나만 적용됩니다."}},
+    {"@type":"Question","name":"주차 요금은 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"보통 기본요금 + 초과 시간을 과금 단위로 나눈 뒤 올림한 값 × 추가요금입니다. 1일 최대요금이 있으면 그 금액을 넘지 않습니다. 남은 시간이 단위보다 짧아도 한 단위로 계산하는 곳이 많습니다."}},
+    {"@type":"Question","name":"경기도 공영주차장 요금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"시마다 조례가 다릅니다. 수원은 10분마다 500원(1일 10,000원), 성남 1급지는 최초 30분 400원·이후 10분마다 200원(1일 6,000원), 고양 1급지는 최초 30분 720원·이후 5분마다 120원(1일 9,500원), 용인 1급지는 최초 10분 무료·30분까지 600원·이후 10분마다 300원(1일 9,000원)입니다."}},
+    {"@type":"Question","name":"공영주차장 요금은 왜 주차장마다 다른가요?","acceptedAnswer":{"@type":"Answer","text":"서울시는 급지별 기준요금에 공시지가 변수(법정동 평균공시지가를 서울 평균으로 나눈 값의 네제곱근)를 곱해 개별 요금을 정합니다. 그래서 같은 1급지라도 수서역 5분 320원, 종묘 400원처럼 차이가 납니다."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../"><span class="logo-mark">=</span>생활 계산기</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../travel/">여행 계산기</a>
+      <a href="../parking/">주차 계산기</a>
+      <a href="../ev/">충전 계산기</a>
+      <a href="../about/">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../">홈</a></li>
+        <li aria-current="page">주차 계산기</li>
+      </ol>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">주차비 계산</span>
+      <h1>공영주차장·공항 주차요금, 시간으로 계산</h1>
+      <p class="lead">인천공항 단기·장기주차장, 서울·경기 공영주차장, 동네 주차장 요금표를 그대로 넣어 계산합니다. 10분 무료, 1일 최대요금, 감면까지 반영하고 공항버스와도 비교합니다.</p>
+      <div class="hero-meta">
+        <span>📅 요금 기준일 2026-12-09</span>
+        <span>🅿️ 공식 요금표 반영</span>
+        <span>📱 모바일 지원</span>
+      </div>
+    </section>
+
+    <!-- ① 인천공항 -->
+    <section class="section" id="airport">
+      <div class="tool">
+        <div class="tool-head">
+          <h2>① 인천공항 주차요금 계산기</h2>
+          <p>입차·출차 시각을 넣으면 1일 최대요금과 감면을 반영해 계산합니다. 1박 이상이면 장기주차장이 유리합니다.</p>
+        </div>
+        <div class="tool-body split">
+          <form class="field-grid" id="pa-form" novalidate>
+            <div class="field wide">
+              <label for="pa-lot">주차장</label>
+              <select id="pa-lot">
+                <option value="short">단기주차장 (터미널 앞)</option>
+                <option value="long" selected>장기주차장 (제1터미널 주차타워 포함)</option>
+                <option value="reserve">예약주차장 (장기와 같은 요금)</option>
+                <option value="cargo">화물터미널 주차장 (소형)</option>
+              </select>
+            </div>
+            <div class="field wide">
+              <label for="pa-in">입차 일시</label>
+              <input type="datetime-local" id="pa-in">
+            </div>
+            <div class="field wide">
+              <label for="pa-out">출차 일시</label>
+              <input type="datetime-local" id="pa-out">
+            </div>
+            <div class="field">
+              <label for="pa-discount">감면</label>
+              <select id="pa-discount">
+                <option value="0">없음</option>
+                <option value="0.5">경차·저공해 1·2종·장애인·다자녀 50%</option>
+                <option value="0.2">저공해 3종 20%</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pa-people">같이 가는 인원</label>
+              <input type="number" id="pa-people" min="1" max="8" step="1" value="2" inputmode="numeric">
+            </div>
+            <div class="field wide">
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">계산하기</button>
+                <button type="button" class="btn btn-ghost" id="pa-now">지금 기준으로 채우기</button>
+              </div>
+            </div>
+          </form>
+          <div class="result" aria-live="polite">
+            <div class="result-label">예상 주차요금</div>
+            <div class="result-value" id="pa-out-total">—</div>
+            <p class="result-sub" id="pa-out-sub">—</p>
+            <dl>
+              <div><dt>주차 시간</dt><dd id="pa-duration">—</dd></div>
+              <div><dt>일수</dt><dd id="pa-days">—</dd></div>
+              <div><dt>할인 전</dt><dd id="pa-before">—</dd></div>
+              <div><dt>감면</dt><dd id="pa-discount-out">—</dd></div>
+            </dl>
+            <div class="verdict" id="pa-verdict"></div>
+            <p class="note">인천국제공항 공식 주차요금 안내(소형차, 2026년 11월 확인) 기준입니다. 실제 정산은 출입차 시각 기준으로 현장에서 확정됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 서울 공영 -->
+    <section class="section" id="seoul">
+      <div class="tool">
+        <div class="tool-head">
+          <h2>② 공영주차장 요금 계산기 (서울·경기)</h2>
+          <p>지자체마다 조례로 요금을 정합니다. 서울은 5분 단위, 용인은 10분 무료 후 10분 단위, 수원·성남·고양은 도시별 기준이 다릅니다. 지역과 주차 시간을 고르세요.</p>
+        </div>
+        <div class="tool-body split">
+          <form class="field-grid" id="ps-form" novalidate>
+            <div class="field wide">
+              <label for="ps-place">주차장</label>
+              <select id="ps-place">
+                <optgroup label="서울 · 조례 기준요금 (5분 단위)">
+                  <option value="on1">노상 1급지 · 5분 500원</option>
+                  <option value="on2">노상 2급지 · 5분 250원</option>
+                  <option value="on3">노상 3급지 · 5분 150원</option>
+                  <option value="off1" selected>노외 1급지 · 5분 400원 (1일 28,000원)</option>
+                  <option value="off2">노외 2급지 · 5분 250원 (1일 18,000원)</option>
+                  <option value="off3">노외 3급지 · 5분 150원 (1일 10,000원)</option>
+                </optgroup>
+                <optgroup label="서울 · 실제 주차장 예시">
+                  <option value="jongmyo">종묘 공영주차장 · 5분 400원</option>
+                  <option value="sejong">세종로 지하 공영주차장 · 5분 430원</option>
+                  <option value="suseo">수서역 환승주차장 · 5분 320원</option>
+                  <option value="banpo">반포천 공영주차장 · 5분 550원</option>
+                  <option value="namdaemun">남대문피혁상가 남측 · 5분 500원 (노상)</option>
+                  <option value="surak">수락산 디자인서울거리 · 5분 150원 (노상)</option>
+                </optgroup>
+                <optgroup label="경기 · 용인">
+                  <option value="yongin1">용인 노외 1급지 · 10분 무료, 30분 600원, 이후 10분 300원</option>
+                  <option value="yongin2">용인 노외 2급지 · 10분 무료, 30분 500원, 이후 10분 200원</option>
+                  <option value="yongin3">용인 노외 3급지 · 10분 무료, 30분 400원, 이후 10분 100원</option>
+                  <option value="yonginOn">용인 노상 · 10분 무료, 30분 900원, 이후 10분 300원</option>
+                  <option value="giheung">기흥역 환승주차장 · 10분 무료, 30분 500원, 이후 10분 200원</option>
+                </optgroup>
+                <optgroup label="경기 · 수원·성남·고양">
+                  <option value="suwon">수원 공영 · 10분마다 500원 (1일 10,000원)</option>
+                  <option value="suwonCity">수원시청 · 30분 무료, 이후 10분 500원</option>
+                  <option value="seongnam1">성남 노외 1급지 · 30분 400원, 이후 10분 200원</option>
+                  <option value="goyang1">고양 노외 1급지 · 30분 720원, 이후 5분 120원</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ps-hours">주차 시간 (시간)</label>
+              <input type="number" id="ps-hours" min="0" max="999" step="1" value="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="ps-mins">+ 분</label>
+              <input type="number" id="ps-mins" min="0" max="59" step="1" value="30" inputmode="numeric">
+            </div>
+            <div class="field wide">
+              <label for="ps-discount">감면</label>
+              <select id="ps-discount">
+                <option value="0">없음</option>
+                <option value="0.5">경차·저공해차·다자녀 50%</option>
+                <option value="0.8">장애인·국가유공자 80%</option>
+              </select>
+            </div>
+            <div class="field wide">
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">계산하기</button>
+              </div>
+            </div>
+          </form>
+          <div class="result" aria-live="polite">
+            <div class="result-label">예상 주차요금</div>
+            <div class="result-value" id="ps-out">—</div>
+            <p class="result-sub" id="ps-sub">—</p>
+            <dl>
+              <div><dt>적용 단가</dt><dd id="ps-rate">—</dd></div>
+              <div><dt>과금 단위</dt><dd id="ps-units">—</dd></div>
+              <div><dt>할인 전</dt><dd id="ps-before">—</dd></div>
+              <div><dt>감면</dt><dd id="ps-discount-out">—</dd></div>
+            </dl>
+            <p class="note" id="ps-note">각 지자체 조례 별표와 운영기관 안내(2026년 9~12월 시행본) 기준입니다. 개별 주차장은 급지 요금에 공시지가 변수를 곱하거나 별도 조정요금을 두므로 현장 안내판을 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 일반 -->
+    <section class="section" id="generic">
+      <div class="tool">
+        <div class="tool-head">
+          <h2>③ 요금표 그대로 넣는 주차요금 계산기</h2>
+          <p>아파트·병원·민영주차장처럼 “기본 30분 1,000원, 10분마다 500원” 식으로 안내하는 곳에 쓰세요.</p>
+        </div>
+        <div class="tool-body split">
+          <form class="field-grid" id="pg-form" novalidate>
+            <div class="field">
+              <label for="pg-free">무료 시간 (분)</label>
+              <input type="number" id="pg-free" min="0" max="120" step="1" value="0" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="pg-base-min">기본 시간 (분)</label>
+              <input type="number" id="pg-base-min" min="0" max="1440" step="1" value="30" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="pg-base-fee">기본 요금 (원)</label>
+              <input type="number" id="pg-base-fee" min="0" step="100" value="1000" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="pg-unit-min">추가 단위 (분)</label>
+              <input type="number" id="pg-unit-min" min="1" max="120" step="1" value="10" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="pg-unit-fee">단위당 요금 (원)</label>
+              <input type="number" id="pg-unit-fee" min="0" step="100" value="500" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="pg-day-cap">1일 최대 (원, 없으면 0)</label>
+              <input type="number" id="pg-day-cap" min="0" step="1000" value="0" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="pg-hours">주차 시간 (시간)</label>
+              <input type="number" id="pg-hours" min="0" max="999" step="1" value="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="pg-mins">+ 분</label>
+              <input type="number" id="pg-mins" min="0" max="59" step="1" value="20" inputmode="numeric">
+            </div>
+            <div class="field wide">
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">계산하기</button>
+              </div>
+            </div>
+          </form>
+          <div class="result" aria-live="polite">
+            <div class="result-label">예상 주차요금</div>
+            <div class="result-value" id="pg-out">—</div>
+            <p class="result-sub" id="pg-sub">—</p>
+            <dl>
+              <div><dt>과금 시간</dt><dd id="pg-billable">—</dd></div>
+              <div><dt>추가 단위 수</dt><dd id="pg-units">—</dd></div>
+              <div><dt>1일 최대 적용</dt><dd id="pg-cap">—</dd></div>
+            </dl>
+            <p class="note">무료 시간은 “입차 후 무료”로 보고 계산했습니다. 주차장마다 무료 시간과 기본 시간이 겹치는 방식이 다를 수 있으니 안내판을 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 요금 비교표 -->
+    <section class="section" id="table">
+      <div class="section-head">
+        <h2>한눈에 보는 요금표</h2>
+        <p>2026년 12월 공식 안내 기준</p>
+      </div>
+      <div class="table-wrap" style="margin-bottom:16px">
+        <table>
+          <caption>인천국제공항 (소형차, 할인 미적용)</caption>
+          <thead><tr><th>구분</th><th>기본 요금</th><th class="num">1일 최대</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>단기주차장</td><td>30분 1,200원 · 15분당 600원</td><td class="num">24,000원</td><td>최초 10분 무료, 높이 2.1m 이하</td></tr>
+            <tr><td>장기주차장</td><td>시간당 1,000원</td><td class="num">9,000원</td><td>최초 10분 무료, 셔틀버스</td></tr>
+            <tr><td>예약주차장</td><td>시간당 1,000원</td><td class="num">9,000원</td><td>장기와 같은 요금, 사전 예약</td></tr>
+            <tr><td>화물터미널</td><td>15분당 500원</td><td class="num">10,000원</td><td>최초 45분 무료</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>서울시 공영주차장 조례 기준요금 (5분당, 2026-10-01 시행)</caption>
+          <thead><tr><th>급지</th><th class="num">노상</th><th class="num">노외</th><th class="num">노외 1일</th><th>위치 기준</th></tr></thead>
+          <tbody>
+            <tr><td>1급지</td><td class="num">500원</td><td class="num">400원</td><td class="num">28,000원</td><td>2개 노선 교차역 300m 이내 등</td></tr>
+            <tr><td>2급지</td><td class="num">250원</td><td class="num">250원</td><td class="num">18,000원</td><td>교차역 500m·단일역 300m 이내 등</td></tr>
+            <tr><td>3급지</td><td class="num">150원</td><td class="num">150원</td><td class="num">10,000원</td><td>그 외 지역</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <caption>경기도 주요 시 공영 노외주차장 1급지 요금 (각 시 조례 별표1)</caption>
+          <thead><tr><th>시</th><th>시간제 요금</th><th class="num">1일</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>수원</td><td>10분마다 500원</td><td class="num">10,000원</td><td>노상·노외 동일, 수원역 환승은 10분 600원</td></tr>
+            <tr><td>성남</td><td>최초 30분 400원, 이후 10분마다 200원</td><td class="num">6,000원</td><td>전기차 2시간 면제</td></tr>
+            <tr><td>고양</td><td>최초 30분 720원, 이후 5분마다 120원</td><td class="num">9,500원</td><td>2027-07-01부터 30분 800원</td></tr>
+            <tr><td>용인</td><td>10분 무료, 30분까지 600원, 이후 10분마다 300원</td><td class="num">9,000원</td><td>노상은 30분 900원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclosure" style="margin-top:12px">개별 주차장 요금은 위 기준요금에 <strong>공시지가 변수</strong>(법정동 평균공시지가 ÷ 서울 평균공시지가의 네제곱근)를 곱해 정합니다. 그래서 1급지 노외인 수서역이 5분 320원, 종묘가 400원처럼 달라집니다.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <details class="faq" open>
+        <summary>인천공항 장기주차장은 하루에 얼마인가요?</summary>
+        <div class="faq-body"><p>소형차 기준 시간당 1,000원, 1일 최대 9,000원입니다. 최초 10분은 무료입니다. 단기주차장은 1일 최대 24,000원이라 1박 이상이면 장기주차장이 하루 15,000원 쌉니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>서울 공영주차장은 30분에 얼마인가요?</summary>
+        <div class="faq-body"><p>조례 별표1 기준으로 노상 1급지 5분당 500원(30분 3,000원), 2급지 250원(1,500원), 3급지 150원(900원)입니다. 노외는 1급지 400원(30분 2,400원), 2급지 250원, 3급지 150원입니다. 다만 개별 주차장은 공시지가 변수를 곱하므로 실제 요금은 다를 수 있습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>공항버스와 장기주차 중 어느 쪽이 싼가요?</summary>
+        <div class="faq-body"><p>소형차 장기주차는 하루 9,000원, 공항버스는 편도 17,000원(왕복 34,000원)입니다. 1인 기준 3일까지는 장기주차가, 4일 이상은 공항버스가 저렴해집니다. 2인 이상이면 7일까지 장기주차가 유리합니다. 위 계산기의 비교 박스가 인원수까지 반영합니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>서울 공영주차장 감면은 어떻게 되나요?</summary>
+        <div class="faq-body"><p>서울시 조례상 장애인·국가유공자는 80%, 경차·저공해차·다자녀(2자녀 이상)는 50% 감면입니다. 감면 사유가 겹치면 감면율이 높은 하나만 적용됩니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>주차 요금은 어떻게 계산되나요?</summary>
+        <div class="faq-body"><p>보통 기본요금 + (초과 시간 ÷ 과금 단위, 올림) × 추가요금입니다. 1일 최대요금이 있으면 그 금액을 넘지 않습니다. 남은 시간이 단위보다 짧아도 한 단위로 계산하는 곳이 많습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>경기도 공영주차장 요금은 얼마인가요?</summary>
+        <div class="faq-body"><p>시마다 조례가 다릅니다. 2026년 시행본 기준으로 수원은 10분마다 500원(1일 10,000원), 성남 1급지는 최초 30분 400원·이후 10분마다 200원(1일 6,000원), 고양 1급지는 최초 30분 720원·이후 5분마다 120원(1일 9,500원), 용인 1급지는 최초 10분 무료·30분까지 600원·이후 10분마다 300원(1일 9,000원)입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>공영주차장 요금은 왜 주차장마다 다른가요?</summary>
+        <div class="faq-body"><p>서울시는 급지별 기준요금에 공시지가 변수를 곱해 개별 요금을 정합니다. 변수는 5년마다 다시 산정합니다. 같은 급지라도 위치에 따라 5분당 100원 이상 차이가 날 수 있습니다.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>이어서 쓰는 계산기</h2></div>
+      <div class="card-grid">
+        <a class="card" href="../travel/" style="text-decoration:none;color:inherit">
+          <div class="card-icon">✈️</div>
+          <h3>여행 환율·공항 이동</h3>
+          <p>인천공항까지 철도·버스·택시 비용과 환전 수수료를 비교합니다.</p>
+          <span class="card-link">계산하러 가기 →</span>
+        </a>
+        <a class="card" href="../ev/" style="text-decoration:none;color:inherit">
+          <div class="card-icon">🔌</div>
+          <h3>전기차 충전요금</h3>
+          <p>충전기 출력과 사업자별 단가로 100km·월 충전비를 비교합니다.</p>
+          <span class="card-link">계산하러 가기 →</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong>생활 계산기</strong>
+        <div class="small">공공 요금표로 만든 무료 생활 계산기</div>
+      </div>
+      <nav aria-label="사이트 안내">
+        <a href="../about/">소개</a>
+        <a href="../privacy/">개인정보처리방침</a>
+        <a href="../terms/">이용약관</a>
+        <a href="../contact/">문의</a>
+      </nav>
+    </div>
+    <p class="footer-note">이 사이트의 계산 결과는 공개된 요금표를 바탕으로 한 참고값입니다. 실제 청구 금액은 운영기관의 현행 요금과 현장 정산 기준을 따릅니다. © <span data-year>2026</span> 생활 계산기.</p>
+  </div>
+</footer>
+
+<div id="cookie-banner" hidden>
+  <p>이 사이트는 언어 설정과 동의 여부를 브라우저에 저장합니다(쿠키·로컬 저장소). 향후 광고가 게재되면 Google 등 제3자가 쿠키를 사용할 수 있으며, 그때는 별도로 안내합니다.</p>
+  <button type="button" class="btn btn-primary" data-cookie-accept>확인</button>
+</div>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/parking.js"></script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여행 환율·공항 이동·수하물 계산기 | 생활 계산기</title>
+<meta name="description" content="해외여행 전에 환전 수수료, 인천공항까지 교통비, 초과 수하물 요금을 한 번에 계산합니다. 실제 요금표 기준, 회원가입 없이 무료.">
+<link rel="canonical" href="https://geolab-biiiiz.github.io/webtools/travel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="여행 환율·공항 이동·수하물 계산기">
+<meta property="og:description" content="환전 수수료·공항 교통비·초과 수하물 요금을 3분 안에 계산합니다.">
+<meta property="og:url" content="https://geolab-biiiiz.github.io/webtools/travel/">
+<meta property="og:site_name" content="생활 계산기">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="ko" href="https://geolab-biiiiz.github.io/webtools/travel/">
+<link rel="alternate" hreflang="en" href="https://geolab-biiiiz.github.io/webtools/travel/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://geolab-biiiiz.github.io/webtools/travel/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232058d8'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif'%3E%3D%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "여행 환율·공항 이동·수하물 계산기",
+  "url": "https://geolab-biiiiz.github.io/webtools/travel/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "환전 수수료, 인천공항 이동 수단별 비용, 항공사 초과 수하물 요금을 계산하는 무료 웹 도구."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"은행 환율과 시장 환율은 얼마나 차이가 나나요?","acceptedAnswer":{"@type":"Answer","text":"은행 현찰 환율은 시장 중간환율에 스프레드를 더한 값입니다. 보통 1~3% 수준이며, 100만 원을 환전하면 1만~3만 원 차이가 납니다. 이 계산기의 스프레드 칸에 은행 고시값을 넣으면 손실액을 원화로 볼 수 있습니다."}},
+    {"@type":"Question","name":"인천공항에서 서울역까지 가장 싼 방법은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"공항철도 일반열차가 교통카드 기준 4,750원(1터미널), 5,350원(2터미널)으로 가장 쌉니다. 59~66분 걸립니다. 직통열차는 13,000원에 43~51분으로 더 빠르고, 공항리무진은 17,000원 안팎입니다."}},
+    {"@type":"Question","name":"새벽 비행기인데 공항철도 첫차로 갈 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"서울역 출발 일반열차 첫차는 5시 20분, 직통열차 첫차는 6시입니다. 일반열차로 1터미널에 약 6시 20분 도착하므로, 출국 2시간 30분 전 도착을 기준으로 8시 50분 이전 출발편은 첫차로 맞추기 어렵습니다. 그보다 이른 편은 심야버스나 택시를 이용합니다."}},
+    {"@type":"Question","name":"제주항공 BASIC(무료 0kg)에 15kg 캐리어를 부치면 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"한국 출발 일본 노선 기준으로 2026년 10월 15일부터 공항에서 결제하면 최초 15kg에 75,000원, 온라인 사전 구매는 40,000원입니다. 사전 구매가 35,000원 저렴합니다."}},
+    {"@type":"Question","name":"23kg 허용인데 25kg이면 사전 구매와 공항 결제 중 어느 쪽이 싼가요?","acceptedAnswer":{"@type":"Answer","text":"제주항공 일본 노선 기준으로 2kg 초과는 공항 결제가 30,000원(1kg당 15,000원), 사전 5kg 구매가 40,000원이라 공항 결제가 쌉니다. 반대로 3kg 이상 초과하면 5kg 사전 구매가 더 저렴해집니다."}},
+    {"@type":"Question","name":"대한항공은 초과 무게를 kg당으로 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 24~32kg, 32~45kg 같은 구간별 정액입니다. 예를 들어 한국~일본 노선에서 23kg 허용인데 28kg이면 50,000원, 미주·유럽 노선이면 100,000원입니다. 개수·무게·크기 초과는 각각 따로 계산되어 합산됩니다."}},
+    {"@type":"Question","name":"수하물 요금은 왜 노선마다 다른가요?","acceptedAnswer":{"@type":"Answer","text":"항공사가 노선 거리와 운항 원가를 기준으로 정하기 때문입니다. 같은 15kg라도 일본 단거리는 40,000원, 동남아는 60,000원 수준으로 차이가 납니다. 예약 화면에서 출발지 기준 금액을 확인해야 정확합니다."}},
+    {"@type":"Question","name":"환율은 얼마나 자주 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"시장 환율은 실시간으로 바뀌고, 은행 매매기준율은 영업일마다 고시됩니다. 이 사이트는 공개 환율 API를 우선 사용하고, 조회에 실패하면 마지막으로 확인한 매매기준율을 표시합니다. 결제 직전 금액은 카드사·은행 고시를 우선하세요."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../"><span class="logo-mark">=</span><span data-i18n="brand">생활 계산기</span></a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../travel/" data-i18n="nav.travel">여행 계산기</a>
+      <a href="../parking/" data-i18n="nav.parking">주차 계산기</a>
+      <a href="../ev/" data-i18n="nav.ev">충전 계산기</a>
+      <a href="../about/" data-i18n="nav.about">소개</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../" data-i18n="crumb.home">홈</a></li>
+        <li aria-current="page" data-i18n="crumb.travel">여행 계산기</li>
+      </ol>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow" data-i18n="hero.eyebrow">여행 준비 3분 계산</span>
+      <h1 data-i18n="hero.title">환율·공항 이동·수하물, 출발 전에 한 번에</h1>
+      <p class="lead" data-i18n="hero.lead">해외여행에서 돈이 새는 세 곳을 계산합니다. 환전 수수료, 인천공항까지 교통비, 초과 수하물 요금. 회원가입 없이 무료로, 공개된 실제 요금표를 기준으로 계산합니다.</p>
+      <div class="hero-meta">
+        <span>📅 <span data-i18n="hero.updated">요금 기준일 2026-12-09</span></span>
+        <span>🔓 <span data-i18n="hero.free">무료 · 로그인 없음</span></span>
+        <span>📱 <span data-i18n="hero.mobile">모바일 지원</span></span>
+      </div>
+    </section>
+
+    <!-- ① 환율 -->
+    <section class="section" id="fx">
+      <div class="tool">
+        <div class="tool-head">
+          <h2 data-i18n="fx.title">① 환율·환전 수수료 계산기</h2>
+          <p data-i18n="fx.desc">시장 중간환율과 은행 현찰 환율의 차이를 함께 계산합니다. 스프레드는 은행 고시값으로 바꿔 넣을 수 있습니다.</p>
+        </div>
+        <div class="tool-body split">
+          <form class="field-grid" id="fx-form" novalidate>
+            <div class="field wide">
+              <label for="fx-amount" data-i18n="fx.amount">바꿀 금액</label>
+              <input type="number" id="fx-amount" inputmode="decimal" min="0" step="any" value="1000000">
+            </div>
+            <div class="field">
+              <label for="fx-from" data-i18n="fx.from">보내는 통화</label>
+              <select id="fx-from"></select>
+            </div>
+            <div class="field">
+              <label for="fx-to" data-i18n="fx.to">받는 통화</label>
+              <select id="fx-to"></select>
+            </div>
+            <div class="field wide">
+              <span class="label" data-i18n="fx.mode">적용 환율</span>
+              <div class="segmented" role="radiogroup" aria-label="적용 환율">
+                <label><input type="radio" name="fx-mode" value="mid" checked><span data-i18n="fx.mode.mid">시장 중간환율</span></label>
+                <label><input type="radio" name="fx-mode" value="buy"><span data-i18n="fx.mode.buy">현찰 살 때</span></label>
+                <label><input type="radio" name="fx-mode" value="sell"><span data-i18n="fx.mode.sell">현찰 팔 때</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fx-spread" data-i18n="fx.spread">은행 스프레드 (%)</label>
+              <input type="number" id="fx-spread" inputmode="decimal" min="0" max="10" step="0.01" value="1.75" disabled>
+              <span class="hint" data-i18n="fx.spread.hint">시중은행 현찰 환율은 보통 1.5~2.0% 수준입니다. 은행 앱의 고시 환율로 확인하세요.</span>
+            </div>
+            <div class="field wide">
+              <div class="btn-row">
+                <button type="button" class="btn btn-ghost" id="fx-swap" data-i18n="fx.swap">통화 바꾸기 ⇄</button>
+                <button type="submit" class="btn btn-primary" data-i18n="fx.calc">계산하기</button>
+              </div>
+            </div>
+          </form>
+          <div class="result" aria-live="polite">
+            <div class="result-label" data-i18n="fx.result.label">환전 결과</div>
+            <div class="result-value" id="fx-out">—</div>
+            <p class="result-sub" id="fx-out-sub">—</p>
+            <dl>
+              <div><dt data-i18n="fx.rate">적용 환율</dt><dd id="fx-rate">—</dd></div>
+              <div><dt data-i18n="fx.inverse">반대 방향</dt><dd id="fx-inverse">—</dd></div>
+              <div><dt data-i18n="fx.basis">기준</dt><dd id="fx-basis">—</dd></div>
+              <div><dt data-i18n="fx.cost">스프레드 비용</dt><dd id="fx-cost">—</dd></div>
+            </dl>
+            <p class="note" data-i18n="fx.note">참고용 계산입니다. 실제 결제 금액은 카드사·은행의 그날 고시 환율과 수수료에 따라 달라집니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption data-i18n="fx.table.caption">오늘의 참고 환율 (1단위 → 원). 실시간 조회에 실패하면 내장 매매기준율을 표시합니다.</caption>
+          <thead>
+            <tr>
+              <th data-i18n="fx.table.cur">통화</th>
+              <th class="num" data-i18n="fx.table.one">1단위</th>
+              <th class="num" data-i18n="fx.table.hundred">100단위</th>
+              <th data-i18n="fx.table.where">주로 쓰는 곳</th>
+            </tr>
+          </thead>
+          <tbody id="fx-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ② 공항 이동 -->
+    <section class="section" id="airport">
+      <div class="tool">
+        <div class="tool-head">
+          <h2 data-i18n="ap.title">② 인천공항 이동 비용 계산기</h2>
+          <p data-i18n="ap.desc">출발역과 인원을 넣으면 공항철도 일반·직통, 공항리무진, 택시를 같은 조건에서 비교합니다.</p>
+        </div>
+        <div class="tool-body split">
+          <form class="field-grid" id="ap-form" novalidate>
+            <div class="field">
+              <label for="ap-origin" data-i18n="ap.origin">출발역</label>
+              <select id="ap-origin"></select>
+            </div>
+            <div class="field">
+              <label for="ap-terminal" data-i18n="ap.terminal">터미널</label>
+              <select id="ap-terminal">
+                <option value="t1" data-i18n="ap.terminal.t1">제1터미널 (T1)</option>
+                <option value="t2" data-i18n="ap.terminal.t2">제2터미널 (T2)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ap-people" data-i18n="ap.people">인원</label>
+              <input type="number" id="ap-people" min="1" max="8" step="1" value="2" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="ap-luggage" data-i18n="ap.luggage">큰 짐</label>
+              <select id="ap-luggage">
+                <option value="0" data-i18n="ap.luggage.0">없음 (배낭만)</option>
+                <option value="1" data-i18n="ap.luggage.1">1개</option>
+                <option value="2" data-i18n="ap.luggage.2">2개 이상</option>
+              </select>
+            </div>
+            <div class="field wide">
+              <label for="ap-taxi-zone" data-i18n="ap.taxizone">택시 목적지 (추정용)</label>
+              <select id="ap-taxi-zone"></select>
+            </div>
+            <div class="field wide">
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary" data-i18n="ap.calc">비교하기</button>
+              </div>
+            </div>
+          </form>
+          <div class="result" aria-live="polite">
+            <div class="result-label" data-i18n="ap.result.label">가장 저렴한 방법</div>
+            <div class="result-value" id="ap-best">—</div>
+            <p class="result-sub" id="ap-best-sub">—</p>
+            <dl>
+              <div><dt data-i18n="ap.total">1인 기준</dt><dd id="ap-per">—</dd></div>
+              <div><dt data-i18n="ap.time">예상 소요</dt><dd id="ap-time">—</dd></div>
+              <div><dt data-i18n="ap.note">참고</dt><dd id="ap-note">—</dd></div>
+            </dl>
+            <div class="verdict" id="ap-verdict"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:18px">
+        <table id="ap-table">
+          <caption data-i18n="ap.table.caption">수단별 비교 (성인 1인, 교통카드 기준). 택시는 통행료 포함 추정치입니다.</caption>
+          <thead>
+            <tr>
+              <th data-i18n="ap.table.mode">수단</th>
+              <th class="num" data-i18n="ap.table.time">소요</th>
+              <th class="num" data-i18n="ap.table.per">1인 요금</th>
+              <th class="num" data-i18n="ap.table.total">총액</th>
+              <th data-i18n="ap.table.note">비고</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="promo">
+        <div>
+          <span class="tag" data-i18n="ap.promo.tag">제휴</span>
+          <h3 data-i18n="ap.promo.title">공항 픽업·교통패스는 미리 예약하면 현장 줄이 짧아집니다</h3>
+          <p data-i18n="ap.promo.desc">인천공항 픽업, 공항철도 패스, 도시 투어를 Klook에서 한 번에 비교할 수 있습니다. 예약은 Klook에서 직접 결제합니다.</p>
+        </div>
+        <a class="btn btn-primary" id="klook-link" href="https://klook.tpx.li/zlSXiNaN" target="_blank" rel="sponsored nofollow noopener" data-i18n="ap.promo.cta">Klook에서 보기</a>
+      </div>
+      <p class="disclosure" style="margin-top:10px" data-i18n="ap.promo.disclosure"><strong>제휴 고지:</strong> 이 링크는 제휴 링크입니다. 링크를 통해 예약이 완료되면 이 사이트 운영자가 수수료를 받을 수 있으며, 이용자가 내는 가격은 같습니다. 제휴 여부는 계산 결과에 영향을 주지 않습니다.</p>
+
+      <div class="section-head" style="margin-top:26px">
+        <h2 data-i18n="ap.info.title">공항철도·리무진 요금표</h2>
+        <p data-i18n="ap.info.sub">2026년 12월 공식 안내 기준</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="ap.info.mode">수단</th>
+              <th class="num" data-i18n="ap.info.t1">1터미널</th>
+              <th class="num" data-i18n="ap.info.t2">2터미널</th>
+              <th class="num" data-i18n="ap.info.time">소요</th>
+              <th data-i18n="ap.info.note">비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="ap.info.arex">공항철도 일반열차 (서울역 출발)</td><td class="num">4,750원</td><td class="num">5,350원</td><td class="num">59 / 66분</td><td data-i18n="ap.info.arex.note">교통카드 기준, 자유석</td></tr>
+            <tr><td data-i18n="ap.info.express">공항철도 직통열차 (서울역만)</td><td class="num">13,000원</td><td class="num">13,000원</td><td class="num">43 / 51분</td><td data-i18n="ap.info.express.note">지정석, 별도 승차권</td></tr>
+            <tr><td data-i18n="ap.info.lim">공항리무진 (서울 시내)</td><td class="num">16,000~18,000원</td><td class="num">16,000~18,000원</td><td class="num">60~80분</td><td data-i18n="ap.info.lim.note">노선별 차이, 예약 없음</td></tr>
+            <tr><td data-i18n="ap.info.night">심야버스 (N6000 등)</td><td class="num">17,000~18,000원</td><td class="num">17,000~18,000원</td><td class="num">70~110분</td><td data-i18n="ap.info.night.note">새벽 도착편용</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ③ 수하물 -->
+    <section class="section" id="baggage">
+      <div class="tool">
+        <div class="tool-head">
+          <h2 data-i18n="bg.title">③ 초과 수하물 요금 계산기</h2>
+          <p data-i18n="bg.desc">항공사·노선·운임을 고르고 가방 무게를 넣으면, 사전 구매와 공항 결제 중 어느 쪽이 싼지 계산합니다.</p>
+        </div>
+        <div class="tool-body split">
+          <form class="field-grid" id="bg-form" novalidate>
+            <div class="field">
+              <label for="bg-airline" data-i18n="bg.airline">항공사</label>
+              <select id="bg-airline"></select>
+            </div>
+            <div class="field">
+              <label for="bg-region" data-i18n="bg.region">노선</label>
+              <select id="bg-region"></select>
+            </div>
+            <div class="field">
+              <label for="bg-fare" data-i18n="bg.fare">운임 (무료 위탁)</label>
+              <select id="bg-fare"></select>
+            </div>
+            <div class="field">
+              <label for="bg-bags" data-i18n="bg.bags">가방 수</label>
+              <input type="number" id="bg-bags" min="1" max="4" step="1" value="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="bg-weight" data-i18n="bg.weight">가방 1개 무게 (kg)</label>
+              <input type="number" id="bg-weight" min="1" max="50" step="0.5" value="25" inputmode="decimal">
+            </div>
+            <div class="field wide">
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary" data-i18n="bg.calc">요금 계산</button>
+              </div>
+            </div>
+          </form>
+          <div class="result" aria-live="polite">
+            <div class="result-label" data-i18n="bg.result.label">예상 초과 수하물 요금</div>
+            <div class="result-value" id="bg-out">—</div>
+            <p class="result-sub" id="bg-out-sub">—</p>
+            <dl>
+              <div><dt data-i18n="bg.free">무료 허용</dt><dd id="bg-free">—</dd></div>
+              <div><dt data-i18n="bg.over">초과 무게</dt><dd id="bg-over">—</dd></div>
+              <div><dt data-i18n="bg.pre">사전 구매</dt><dd id="bg-pre">—</dd></div>
+              <div><dt data-i18n="bg.air">공항 결제</dt><dd id="bg-air">—</dd></div>
+            </dl>
+            <p class="note" id="bg-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption data-i18n="bg.table.caption">항공사별 무료 위탁 수하물 (한국 출발 국제선 기준)</caption>
+          <thead>
+            <tr>
+              <th data-i18n="bg.table.airline">항공사</th>
+              <th data-i18n="bg.table.fare">운임별 무료 위탁</th>
+              <th data-i18n="bg.table.fee">초과 요금 방식</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="bg.name.ke">대한항공</td><td data-i18n="bg.table.ke.fare">일반석 1개 23kg · 미주 구간 일반석(세이버 제외) 2개</td><td data-i18n="bg.table.ke.fee">무게 구간 정액 (24~32kg / 32~45kg), 개수·크기 초과 별도</td></tr>
+            <tr><td data-i18n="bg.name.jeju">제주항공</td><td data-i18n="bg.table.jeju.fare">베이직 0kg · 스탠다드 15kg · 비즈라이트 30kg</td><td data-i18n="bg.table.jeju.fee">사전 5kg 단위 / 공항 1kg 단위</td></tr>
+            <tr><td data-i18n="bg.name.tw">트리니티항공(티웨이)</td><td data-i18n="bg.table.tw.fare">이벤트 0kg · 스마트 15kg · 일반 20kg · 비즈니스 30kg</td><td data-i18n="bg.table.tw.fee">사전 5kg 단위 / 공항 1kg 단위</td></tr>
+            <tr><td data-i18n="bg.name.jin">진에어</td><td data-i18n="bg.table.jin.fare">일본·중국·동남아 15kg, 괌 23kg 2개</td><td data-i18n="bg.table.jin.fee">노선별로 달라 예약 화면에서 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclosure" style="margin-top:10px" data-i18n="bg.disclosure">계산에 쓰는 금액은 각 항공사가 공개한 한국 출발 요금표에서 확인한 값입니다(2026-12 확인). 노선·발권일·환율에 따라 달라질 수 있으므로 결제 전 예약 화면의 금액을 우선하세요.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 data-i18n="faq.title">자주 묻는 질문</h2>
+      </div>
+      <details class="faq" open>
+        <summary data-i18n="faq.q1">은행 환율과 시장 환율은 얼마나 차이가 나나요?</summary>
+        <div class="faq-body"><p data-i18n="faq.a1">은행 현찰 환율은 시장 중간환율에 스프레드를 더한 값입니다. 보통 1~3% 수준이고, 100만 원을 환전하면 1만~3만 원 차이가 납니다. 위 계산기의 스프레드 칸에 은행 고시값을 넣으면 손실액을 원화로 볼 수 있습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="faq.q2">환전은 공항에서 하는 게 비싼가요?</summary>
+        <div class="faq-body"><p data-i18n="faq.a2">공항 환전소는 편의성 대신 스프레드가 큰 편입니다. 시중은행 앱에서 미리 환전해 공항 지점에서 수령하면 수수료 우대를 받는 경우가 많습니다. 금액이 크면 스프레드 1% 차이가 수만 원이므로, 위 계산기로 두 조건을 비교해 보세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="faq.q3">인천공항에서 서울역까지 가장 싼 방법은?</summary>
+        <div class="faq-body"><p data-i18n="faq.a3">공항철도 일반열차입니다. 교통카드 기준 1터미널 4,750원, 2터미널 5,350원이고 59~66분 걸립니다. 직통열차는 13,000원에 43~51분, 공항리무진은 17,000원 안팎입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="faq.q4">새벽 비행기인데 공항철도 첫차로 갈 수 있나요?</summary>
+        <div class="faq-body"><p data-i18n="faq.a4">서울역 출발 일반열차 첫차는 5시 20분, 직통열차 첫차는 6시입니다. 일반열차로 1터미널에 약 6시 20분 도착하므로, 출국 2시간 30분 전 도착을 기준으로 8시 50분 이전 출발편은 첫차로 맞추기 어렵습니다. 그보다 이른 편은 심야버스나 택시를 이용합니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="faq.q5">제주항공 BASIC(무료 0kg)에 15kg 캐리어를 부치면 얼마인가요?</summary>
+        <div class="faq-body"><p data-i18n="faq.a5">한국 출발 일본 노선 기준으로, 2026년 10월 15일부터 공항에서 결제하면 최초 15kg에 75,000원, 온라인 사전 구매는 40,000원입니다. 사전 구매가 35,000원 저렴합니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="faq.q6">23kg 허용인데 25kg이면 사전 구매와 공항 결제 중 어느 쪽이 싼가요?</summary>
+        <div class="faq-body"><p data-i18n="faq.a6">제주항공 일본 노선 기준으로 2kg 초과는 공항 결제가 30,000원(1kg당 15,000원), 사전 5kg 구매가 40,000원이라 공항 결제가 쌉니다. 3kg 이상 초과하면 5kg 사전 구매가 더 저렴해집니다. 위 계산기가 두 금액을 나란히 보여 줍니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="faq.q7">대한항공은 초과 무게를 kg당으로 계산하나요?</summary>
+        <div class="faq-body"><p data-i18n="faq.a7">아닙니다. 24~32kg, 32~45kg 같은 구간별 정액입니다. 한국~일본 노선에서 23kg 허용인데 28kg이면 50,000원, 미주·유럽 노선이면 100,000원입니다. 개수·무게·크기 초과는 각각 따로 계산되어 합산됩니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary data-i18n="faq.q8">환율은 얼마나 자주 바뀌나요?</summary>
+        <div class="faq-body"><p data-i18n="faq.a8">시장 환율은 실시간으로 바뀌고, 은행 매매기준율은 영업일마다 고시됩니다. 이 사이트는 공개 환율 API를 먼저 쓰고, 조회에 실패하면 마지막으로 확인한 매매기준율을 표시합니다. 결제 직전 금액은 카드사·은행 고시를 우선하세요.</p></div>
+      </details>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 data-i18n="related.title">이어서 쓰는 계산기</h2>
+      </div>
+      <div class="card-grid">
+        <a class="card" href="../parking/" style="text-decoration:none;color:inherit">
+          <div class="card-icon">🅿️</div>
+          <h3 data-i18n="related.parking.title">공영주차장·공항 주차요금</h3>
+          <p data-i18n="related.parking.desc">인천공항 장기주차와 서울 공영주차장 요금을 시간으로 계산합니다.</p>
+          <span class="card-link" data-i18n="related.go">계산하러 가기 →</span>
+        </a>
+        <a class="card" href="../ev/" style="text-decoration:none;color:inherit">
+          <div class="card-icon">🔌</div>
+          <h3 data-i18n="related.ev.title">전기차 충전요금 비교</h3>
+          <p data-i18n="related.ev.desc">충전기 출력·사업자·회원 여부로 100km 비용과 월 충전비를 비교합니다.</p>
+          <span class="card-link" data-i18n="related.go">계산하러 가기 →</span>
+        </a>
+        <a class="card" href="https://www.youtube.com/@wanderpeektravel" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="card-icon">▶</div>
+          <h3 data-i18n="related.yt.title">WanderPeek Travel</h3>
+          <p data-i18n="related.yt.desc">공항 이동, 환전, 짐 싸기 요령을 60초 쇼츠로 정리한 채널입니다.</p>
+          <span class="card-link" data-i18n="related.yt.cta">쇼츠 보기 →</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong>생활 계산기</strong>
+        <div class="small" data-i18n="footer.tagline">공공 요금표로 만든 무료 생활 계산기</div>
+      </div>
+      <nav aria-label="사이트 안내">
+        <a href="../about/" data-i18n="nav.about">소개</a>
+        <a href="../privacy/" data-i18n="footer.privacy">개인정보처리방침</a>
+        <a href="../terms/" data-i18n="footer.terms">이용약관</a>
+        <a href="../contact/" data-i18n="footer.contact">문의</a>
+      </nav>
+    </div>
+    <p class="footer-note" data-i18n="footer.note">이 사이트의 계산 결과는 공개된 요금표를 바탕으로 한 참고값입니다. 실제 청구 금액은 운영기관의 현행 요금과 현장 정산 기준을 따릅니다. 요금 기준일은 각 계산기 아래에 표시했습니다. © <span data-year>2026</span> 생활 계산기.</p>
+  </div>
+</footer>
+
+<div id="cookie-banner" hidden>
+  <p data-i18n="cookie.text">이 사이트는 언어 설정과 동의 여부를 브라우저에 저장합니다(쿠키·로컬 저장소). 향후 광고가 게재되면 Google 등 제3자가 쿠키를 사용할 수 있으며, 그때는 별도로 안내합니다.</p>
+  <button type="button" class="btn btn-primary" data-cookie-accept data-i18n="cookie.ok">확인</button>
+</div>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/travel.js"></script>
+</body>
+</html>
