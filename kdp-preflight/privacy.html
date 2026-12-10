@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDP Preflight — Privacy Policy</title>
+<style>
+  body { font: 15px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a2233; max-width: 760px; margin: 0 auto; padding: 40px 22px 80px; background: #fff; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 30px 0 8px; }
+  p, li { color: #33415a; }
+  .meta { color: #6b7a94; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e6ebf3; vertical-align: top; }
+  th { width: 34%; color: #46536b; font-weight: 650; }
+  code { background: #f2f5fa; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .box { background: #f4f8fd; border: 1px solid #d7e3f1; border-radius: 10px; padding: 14px 16px; }
+</style>
+</head>
+<body>
+<h1>KDP Preflight — Privacy Policy</h1>
+<p class="meta">Version 1.0.0 · Last updated 11 December 2026</p>
+
+<div class="box">
+  <p><strong>The short version.</strong> KDP Preflight reads your PDF files inside the browser tab and nothing else. Your files are never uploaded, copied to a server, or kept after you close the tab. The extension has no analytics, no ads, no user accounts and no purchases, and it makes no network requests at all — it works fully offline.</p>
+</div>
+
+<h2>1. What the extension processes</h2>
+<p>When you choose a PDF, the extension reads that file in memory to count pages, measure the page size and margins, list fonts, and check image resolution. This work happens on your device using a bundled copy of Mozilla's PDF.js. The file is held in memory only for the duration of the check and is released when you close or reload the tab.</p>
+
+<h2>2. What is stored on your device</h2>
+<table>
+  <tr><th>Paper type</th><td>Stored in <code>chrome.storage.local</code> so the form opens the way you left it.</td></tr>
+  <tr><th>Listing checklist (optional)</th><td>The keywords and categories you type into the checklist, if you use it.</td></tr>
+</table>
+<p>This data stays in your Chrome profile on your device and is never transmitted. You can erase all of it at any time by clearing the extension's data in Chrome or by removing the extension.</p>
+
+<h2>3. Network requests</h2>
+<p>None. The extension has no host permissions, bundles everything it needs (the PDF engine, fonts and character maps), and runs entirely offline. No PDF content, file name, setting or browsing data leaves your device.</p>
+
+<h2>4. Permissions and why they are needed</h2>
+<table>
+  <tr><th><code>storage</code></th><td>Saves your paper-type setting and the optional checklist on your device.</td></tr>
+</table>
+<p>The extension has no content scripts and does not read, change, or observe any website you visit. It opens only its own page, and it reads only PDF files you pick yourself.</p>
+
+<h2>5. Data sharing and selling</h2>
+<p>No data is collected, sold, shared, or transferred to third parties, and no data is used for advertising, profiling, or training.</p>
+
+<h2>6. Children</h2>
+<p>KDP Preflight is a publishing utility for adults and is not directed at children under 13.</p>
+
+<h2>7. Changes</h2>
+<p>If a future version changes how data is handled, this page will be updated and the version number above will change before that version is published.</p>
+
+<h2>8. Contact</h2>
+<p>Questions about this policy can be sent to <a href="mailto:geo.lab.biiiiz@gmail.com">geo.lab.biiiiz@gmail.com</a>, or through the support contact on the extension's Chrome Web Store page.</p>
+
+<hr style="margin:34px 0;border:0;border-top:1px solid #e6ebf3">
+<h2 lang="ko">한국어 요약</h2>
+<div lang="ko">
+<p>KDP 프리플라이트는 선택한 PDF를 브라우저 탭 안에서만 읽습니다. 파일은 서버로 전송되거나 저장되지 않으며, 탭을 닫으면 메모리에서 사라집니다. 분석 도구·광고·계정·결제는 없고, 네트워크 요청도 전혀 하지 않습니다(완전 오프라인).</p>
+<p>기기에 저장되는 것은 ① 종이 종류 설정 ② 직접 입력한 키워드·카테고리 체크리스트뿐이며, 둘 다 전송되지 않고 확장 프로그램을 지우면 함께 사라집니다.</p>
+<p>확장 프로그램이 요구하는 권한은 <code>storage</code> 하나뿐이고, 방문하는 웹사이트를 읽지 않습니다.</p>
+</div>
+</body>
+</html>

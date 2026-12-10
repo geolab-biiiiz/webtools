@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDP Preflight — check a paperback PDF before KDP does</title>
+<meta name="description" content="Free Chrome extension that checks KDP paperback interiors and covers for trim size, margins, bleed, embedded fonts, image DPI and spine width — entirely inside your browser.">
+<link rel="canonical" href="https://geolab-biiiiz.github.io/webtools/kdp-preflight/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KDP Preflight — catch PDF problems before KDP does">
+<meta property="og:description" content="Trim size, margins, bleed, fonts, 300 DPI and spine width, checked page by page in your browser. Free, and your PDF never leaves your device.">
+<meta property="og:url" content="https://geolab-biiiiz.github.io/webtools/kdp-preflight/">
+<link rel="icon" href="assets/icon128.png">
+<style>
+  :root { --navy:#1f4e78; --navy-d:#173b5c; --gold:#e9b949; --ink:#16202e; --muted:#5d6b82; --line:#dfe5ee; --bg:#f5f7fb; --ok:#17804a; --warn:#b07400; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color: var(--navy); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site { background:#fff; border-bottom:1px solid var(--line); }
+  .nav { display:flex; align-items:center; gap:14px; padding:14px 0; }
+  .nav img { width:34px; height:34px; }
+  .nav strong { font-size:17px; }
+  .nav nav { margin-left:auto; display:flex; gap:18px; font-size:14px; }
+  .nav nav a { color:var(--muted); text-decoration:none; }
+  .nav nav a:hover { color:var(--navy); }
+
+  .hero { padding: 56px 0 40px; display:grid; grid-template-columns: 1.05fr 1fr; gap:44px; align-items:center; }
+  .eyebrow { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#6b4d00; background:#fdf1d6; border:1px solid #f0dca8; padding:4px 10px; border-radius:999px; }
+  h1 { font-size: 42px; line-height:1.15; letter-spacing:-.015em; margin:16px 0 14px; }
+  .lead { font-size:18px; color:var(--muted); margin:0 0 22px; }
+  .cta { display:inline-flex; align-items:center; gap:9px; background:var(--navy); color:#fff; text-decoration:none; font-weight:650; padding:14px 24px; border-radius:10px; }
+  .cta:hover { background: var(--navy-d); }
+  .cta-note { font-size:13px; color:var(--muted); margin-top:10px; }
+  .shot { border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 20px 50px rgba(20,40,70,.13); background:#fff; }
+  .shot img { display:block; width:100%; height:auto; }
+
+  section { padding: 44px 0; }
+  h2 { font-size: 27px; letter-spacing:-.01em; margin:0 0 8px; }
+  .sub { color:var(--muted); margin:0 0 26px; max-width: 720px; }
+  .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card h3 { font-size:16px; margin:0 0 6px; }
+  .card p { margin:0; font-size:14px; color:var(--muted); }
+  .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; color:#5a6a85; background:#eef2f8; border-radius:6px; padding:2px 7px; margin-bottom:10px; }
+
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:center; }
+  .split img { width:100%; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  ul.checks { list-style:none; padding:0; margin:0; display:grid; gap:9px; font-size:15px; }
+  ul.checks li::before { content:"✓"; color:var(--ok); font-weight:800; margin-right:9px; }
+
+  .free-list { list-style:none; padding:0; margin:0; display:grid; gap:11px; font-size:15px; }
+  .free-list li { display:flex; gap:10px; align-items:flex-start; }
+  .free-list li::before { content:"✓"; color:var(--ok); font-weight:800; line-height:1.5; }
+  .free-list strong { font-weight:650; }
+
+  .privacy { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; }
+  .privacy h2 { font-size:20px; }
+  .privacy p { margin:0; color:var(--muted); font-size:15px; }
+
+  footer.site { border-top:1px solid var(--line); background:#fff; padding:26px 0; margin-top:20px; font-size:13px; color:var(--muted); }
+  footer.site .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+  @media (max-width: 860px) {
+    .hero, .split { grid-template-columns: 1fr; }
+    h1 { font-size: 32px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <img src="assets/icon128.png" alt="">
+    <strong>KDP Preflight</strong>
+    <nav>
+      <a href="#checks">What it checks</a>
+      <a href="#included">Everything included</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Chrome extension · free</span>
+      <h1>Catch the PDF problem<br>before KDP does.</h1>
+      <p class="lead">Drop in your paperback interior and cover. KDP Preflight measures trim size, margins, bleed, embedded fonts, image resolution and spine width — page by page — and tells you which pages to fix. All of it inside your browser.</p>
+      <a class="cta" href="#install">Get it on the Chrome Web Store</a>
+      <p class="cta-note">Free to install, with every feature included. No account, no upload, no watermark.</p>
+    </div>
+    <div class="shot"><img src="assets/store-01-overview.png" alt="KDP Preflight result screen showing 13 checks passed for a 130 page book"></div>
+  </div>
+
+  <section id="checks">
+    <div class="wrap">
+      <h2>Every rule KDP enforces, checked in one pass</h2>
+      <p class="sub">Low-content books fail review for the same handful of reasons. Each one is a number you can measure before uploading.</p>
+      <div class="grid">
+        <div class="card"><span class="tag">INTERIOR</span><h3>Page count &amp; trim size</h3><p>24–828 pages, matched against the 16 KDP trim sizes from 5" × 8" to 8.5" × 11", portrait, landscape or A4.</p></div>
+        <div class="card"><span class="tag">INTERIOR</span><h3>Margins &amp; gutter</h3><p>Outside margin, inside gutter by page count, top and bottom — measured on all 130 pages, not a sample.</p></div>
+        <div class="card"><span class="tag">INTERIOR</span><h3>Font embedding</h3><p>Lists any font that is not embedded. That single mistake garbles or rejects more interiors than anything else.</p></div>
+        <div class="card"><span class="tag">INTERIOR</span><h3>Image resolution</h3><p>The lowest effective DPI and the page it sits on, so a soft photograph never reaches print.</p></div>
+        <div class="card"><span class="tag">COVER</span><h3>Spine width</h3><p>Full wrap size from your real page count and paper type, compared with the file you exported.</p></div>
+        <div class="card"><span class="tag">COVER</span><h3>Barcode &amp; trim match</h3><p>Checks the barcode clear area, and that the cover and interior agree on the trim size.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>See it happen on a real file</h2>
+        <p class="sub">This is a 40-page trial export with three faults. The report names each one and the pages involved — margins under 0.25", a non-embedded Helvetica, and a 150 px image blown up to 1.5 inches at 100 DPI.</p>
+        <ul class="checks">
+          <li>Pass, warning or error — never a vague "failed"</li>
+          <li>The pages that break each rule, listed</li>
+          <li>Plain-language explanation of the fix</li>
+        </ul>
+      </div>
+      <img src="assets/store-02-caught-problems.png" alt="Report showing 3 errors: margins, fonts not embedded, low image resolution">
+    </div>
+  </section>
+
+  <section id="included">
+    <div class="wrap split">
+      <img src="assets/store-03-margin-heatmap.png" alt="Margin heatmap of 130 pages as thumbnails">
+      <div>
+        <h2>All 130 pages at a glance — included</h2>
+        <p class="sub">The page list tells you which pages fail. The heatmap turns the whole book into a wall of thumbnails with the offending pages marked, and a page inspector draws the trim, safe-area and gutter lines over your artwork. Everything below ships in the one free extension:</p>
+        <ul class="free-list">
+          <li><span><strong>All interior &amp; cover checks</strong> with the pages that fail, listed</span></li>
+          <li><span><strong>Page-margin heatmap</strong> and page inspector with print guides</span></li>
+          <li><span><strong>Batch check</strong> a folder of interiors, one pass/fail line per file</span></li>
+          <li><span><strong>Report export</strong> as PDF, HTML or JSON to keep with the manuscript</span></li>
+          <li><span><strong>KDP listing checklist</strong> — 7 keywords, 3 categories, last steps before Publish</span></li>
+          <li><span><strong>No price, no licence key, no account, no usage limit</strong></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap privacy">
+      <h2>Install</h2>
+      <p id="store-status">The listing is in preparation. Install from the Chrome Web Store once it is live — the button here will point straight at it.</p>
+      <p style="margin-top:14px"><a class="cta" href="#" aria-disabled="true">Chrome Web Store (coming soon)</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap privacy">
+      <h2>Your PDF stays on your computer</h2>
+      <p>KDP Preflight has no server. The PDF engine ships inside the extension, the file is read in the tab, and nothing is uploaded, logged or kept after you close the tab. There is no account, no analytics, no advertising and no payment step — the extension makes no network requests at all. <a href="privacy.html">Read the privacy policy</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>KDP Preflight — an independent tool. Not affiliated with Amazon or Kindle Direct Publishing.</span>
+    <span><a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "KDP Preflight",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Chrome",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free Chrome extension that checks KDP paperback interior and cover PDFs for trim size, margins, bleed, embedded fonts, image DPI and spine width on the user's own device."
+}
+</script>
+</body>
+</html>
