@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puzzle Proof — Privacy Policy</title>
+<style>
+  body { margin: 0; background: #f6f7fb; color: #16203a;
+         font: 15px/1.65 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: #5c6884; margin: 0 0 28px; font-size: 13px; }
+  section { background: #fff; border: 1px solid #e2e6ee; border-radius: 14px; padding: 20px 24px; margin-bottom: 16px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 6px 0; }
+  code { background: #eef1f7; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Puzzle Proof — Privacy Policy</h1>
+  <p class="sub">Last updated 13 December 2026 · applies to the Chrome extension “Puzzle Proof — Puzzle Book Verifier”.</p>
+
+  <section>
+    <h2>What the extension reads</h2>
+    <p>The only file it ever opens is the PDF you drop on its own page. That file is read in the tab you are looking at,
+      in this browser. It is not uploaded, copied to a server, sent to the developer or shared with anyone.
+      When you close the tab, the file and the report are gone.</p>
+  </section>
+
+  <section>
+    <h2>What is stored</h2>
+    <ul>
+      <li><strong>Your preference</strong> — whether “Also check the answer pages” is ticked.</li>
+      <li><strong>Your licence state</strong> — whether Pro is active, which kind of code was used, and when it was last checked.</li>
+    </ul>
+    <p>Both live in the browser's own extension storage (<code>chrome.storage.local</code>) on your device.
+      There is no account, no sync, no analytics and no crash reporting.</p>
+  </section>
+
+  <section>
+    <h2>The only network request</h2>
+    <p>If, and only if, you activate a licence key issued by Payhip, the extension sends that key —
+      and nothing else — to <code>https://payhip.com/api/v2/license/verify</code> to ask whether it is valid.
+      Payhip's answer tells the extension whether to unlock Pro. Offline licence codes (starting with <code>PP1.</code>)
+      are checked with a public key built into the extension and make no network request at all.</p>
+  </section>
+
+  <section>
+    <h2>Permissions</h2>
+    <ul>
+      <li><code>storage</code> — to remember the two items above.</li>
+      <li><code>https://payhip.com/*</code> — used only for the licence check described above.</li>
+    </ul>
+    <p>The extension has no content scripts, does not read any website you visit, and requests no access to your
+      browsing history, tabs or downloads. Downloads are triggered by a normal link inside the extension page.</p>
+  </section>
+
+  <section>
+    <h2>Children and third parties</h2>
+    <p>The extension is a publishing tool for adults selling books. It does not collect information from anyone,
+      including children, and shares nothing with third parties beyond the licence check above.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions about this policy: <a href="mailto:geo.lab.biiiiz@gmail.com">geo.lab.biiiiz@gmail.com</a>.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle Proof — check a puzzle book's answers before you publish</title>
+<meta name="description" content="A Chrome extension that checks every answer, grid and answer page in a word search or sudoku interior PDF, on your own device. Free for the first 20 puzzles; Pro is a one-time purchase.">
+<link rel="canonical" href="https://geolab-biiiiz.github.io/webtools/puzzle-proof/">
+<style>
+  :root { --ink:#16203a; --muted:#5c6884; --brand:#2b3a67; --accent:#2f6fed; --line:#e2e6ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f6f7fb; color:var(--ink); font:16px/1.65 -apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  header { background:var(--brand); color:#fff; padding:64px 24px 72px; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .brand { display:flex; gap:18px; align-items:center; margin-bottom:18px; }
+  h1 { font-size: 40px; margin:0; line-height:1.15; }
+  .lead { font-size:18px; color:#cdd6f0; margin: 6px 0 26px; max-width: 620px; }
+  .cta { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600;
+         padding:12px 22px; border-radius:10px; }
+  .cta.secondary { background:rgba(255,255,255,.14); margin-left:10px; }
+  .cta-note { color:#cdd6f0; font-size:13px; margin-top:12px; }
+  .cta-note a { color:#cdd6f0; }
+  main { max-width:900px; margin:-40px auto 80px; padding:0 24px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px 28px; margin-bottom:18px; }
+  h2 { font-size:20px; margin:0 0 10px; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); margin:22px 0 8px; }
+  ul { margin:0; padding-left:20px; }
+  li { margin:6px 0; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+  @media (max-width:760px){ .grid{grid-template-columns:1fr} h1{font-size:30px} }
+  .price { display:flex; gap:18px; flex-wrap:wrap; margin-top:8px; }
+  .plan { flex:1 1 240px; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .plan strong { display:block; font-size:15px; }
+  .plan .amount { font-size:26px; font-weight:700; margin:4px 0 8px; }
+  .plan .buy { display:inline-block; margin-top:10px; font-weight:600; color:var(--accent); text-decoration:none; }
+  code { background:#eef1f7; padding:1px 5px; border-radius:4px; font-size:14px; }
+  .note { background:#eef3ff; border:1px solid #d4e0ff; border-radius:12px; padding:14px 18px; font-size:14px; color:#2b3a67; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding: 0 24px 48px; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="assets/icon128.png" alt="" width="64" height="64">
+      <div>
+        <h1>Puzzle Proof</h1>
+        <p class="lead">Check every answer, grid and answer page in a puzzle book before you publish it.</p>
+      </div>
+    </div>
+    <a class="cta" href="#install">Get it for Chrome</a>
+    <a class="cta secondary" href="#pro">Pro — $9 once</a>
+    <p class="cta-note">Word search and sudoku · on your device · nothing uploaded</p>
+  </div>
+</header>
+
+<main>
+  <section id="how">
+    <h2>Wrong answers are the one-star reviews</h2>
+    <p>Ask any low-content publisher what a bad review says: “the answer key doesn’t match”, “word 23 isn’t in the grid”,
+      “two of the sudokus have no solution”. You cannot check a 100-puzzle book by eye — so most authors sample 10% and hope.</p>
+    <p>Puzzle Proof opens the interior PDF you are about to upload and checks it against itself, page by page,
+      inside your own browser. The file is never uploaded.</p>
+
+    <div class="grid">
+      <div>
+        <h3>Word search</h3>
+        <ul>
+          <li>Every listed word really sits in the grid — all eight directions, forwards and backwards</li>
+          <li>The answer page prints the same grid, and its shading covers exactly the answers</li>
+          <li>Duplicate words, unplaced words, very short words</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sudoku</h3>
+        <ul>
+          <li>Exactly one solution, proved by a solver</li>
+          <li>Repeated digits flagged before a reader finds them</li>
+          <li>The printed answer grid actually solves the puzzle</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Whole book</h3>
+    <ul>
+      <li>Numbering gaps, grid sizes that change, the same puzzle printed twice, missing answer pages</li>
+      <li>Per-puzzle results with page numbers — fix, note, or clean — plus CSV and a printable report</li>
+    </ul>
+  </section>
+
+  <section id="pro">
+    <h2>Free, and Pro once</h2>
+    <div class="price">
+      <div class="plan">
+        <strong>Free</strong>
+        <div class="amount">$0</div>
+        <ul><li>First 20 puzzles of a book</li><li>Every check on screen</li><li>No account</li></ul>
+      </div>
+      <div class="plan">
+        <strong>Pro</strong>
+        <div class="amount">$9 once</div>
+        <ul><li>Whole book, no limit</li><li>Answer-page checks</li><li>CSV + printable report</li></ul>
+        <a class="buy" href="https://payhip.com/b/A83Q9">Buy the licence key →</a>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin-top:14px">Pro is a single payment, not a subscription. You get one
+      licence code by email; paste it into the extension under “Activate Pro”. The code is checked on your device,
+      with a public key built into the extension — no account, no server.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p class="note"><strong>In review at the Chrome Web Store.</strong> The extension has been submitted and is waiting for
+      Google's review. This page gets the “Add to Chrome” button as soon as the listing is live. A Pro key bought today
+      works the moment you install the extension — keep the purchase email.</p>
+    <p style="color:var(--muted);font-size:14px">Needs Chrome 114 or newer on a desktop. Word search and sudoku;
+      the PDF must carry a text layer (generator exports do, scans do not).</p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="privacy.html">Privacy</a> · Nothing is uploaded. No analytics. No account. · <a href="mailto:geo.lab.biiiiz@gmail.com">geo.lab.biiiiz@gmail.com</a></p>
+</footer>
+</body>
+</html>
