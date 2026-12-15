@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>내 업무 스타일 테스트 — 나는 어떤 일꾼일까?</title>
-  <meta name="description" content="12문항 3분 테스트로 알아보는 나의 업무 스타일! 8가지 일꾼 유형별 강점, 주의점, 잘 맞는 협업 스타일과 추천 자동화 도구를 확인하세요." />
+  <meta name="description" content="3축 12문항 3분 테스트로 알아보는 나의 업무 스타일! 8가지 일꾼 유형별 강점, 주의점, 잘 맞는 협업 스타일과 추천 자동화 도구를 확인하세요." />
   <meta property="og:title" content="내 업무 스타일 테스트 — 나는 어떤 일꾼일까?" />
-  <meta property="og:description" content="12문항 3분! 나의 일꾼 유형과 강점, 딱 맞는 업무 자동화 추천까지 확인해 보세요." />
+  <meta property="og:description" content="12문항 3분! 나의 일꾼 유형(ESR~PTH)과 강점, 딱 맞는 업무 자동화 추천까지 확인해 보세요." />
   <meta property="og:type" content="website" />
   <style>
     :root {
@@ -18,7 +18,6 @@
       --primary: #4f46e5;
       --primary-dark: #4338ca;
       --primary-soft: #eef2ff;
-      --accent: #10b981;
       --warn-bg: #fff7ed;
       --warn-text: #9a3412;
     }
@@ -80,20 +79,10 @@
       text-decoration: none;
     }
     .btn:active { transform: scale(0.99); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary {
-      background: #f1f5f9;
-      color: var(--text);
-    }
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-    }
+    .btn-secondary { background: #f1f5f9; color: var(--text); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -110,7 +99,6 @@
     }
     .meta-box strong { display: block; font-size: 15px; color: var(--primary); }
 
-    /* Quiz */
     .progress-wrap { margin-bottom: 18px; }
     .progress-top {
       display: flex;
@@ -133,8 +121,18 @@
       width: 0%;
       transition: width 0.25s ease;
     }
+    .axis-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
     .q-title {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
       margin: 0 0 16px;
       line-height: 1.45;
@@ -147,12 +145,12 @@
     .choice-btn {
       width: 100%;
       text-align: left;
-      padding: 14px 16px;
+      padding: 15px 16px;
       border-radius: 14px;
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 15px;
+      font-size: 15.5px;
       line-height: 1.45;
       cursor: pointer;
       transition: all 0.12s ease;
@@ -178,7 +176,6 @@
       display: none;
     }
 
-    /* Result */
     .result-hero {
       text-align: center;
       padding: 22px 16px;
@@ -187,9 +184,19 @@
       color: #fff;
       margin-bottom: 18px;
     }
-    .result-emoji { font-size: 46px; line-height: 1; margin-bottom: 8px; }
+    .result-code {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .result-emoji { font-size: 46px; line-height: 1; margin: 6px 0; }
     .result-type { font-size: 26px; font-weight: 800; margin: 4px 0; }
-    .result-tagline { font-size: 14px; color: #e0e7ff; margin: 0; }
+    .result-tagline { font-size: 14.5px; color: #e0e7ff; margin: 0; }
     .section {
       margin-top: 16px;
       padding: 16px;
@@ -268,20 +275,18 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- Start Screen -->
     <section id="screen-start" class="card">
-      <span class="badge">무료 업무 성향 진단 · 3분 완성</span>
+      <span class="badge">3축 업무 성향 진단 · 12문항 3분</span>
       <h1>내 업무 스타일 테스트<br>나는 어떤 일꾼일까?</h1>
-      <p class="sub">12개의 실무 상황 질문에 답하면 8가지 일꾼 유형 중 나의 스타일과 강점, 주의점, 딱 맞는 자동화 템플릿을 바로 알려드려요.</p>
+      <p class="sub">실행 속도(E/P) · 협업 방식(S/T) · 판단 기준(R/H) 3가지 축으로 나의 일꾼 유형 8종과 강점, 딱 맞는 자동화 템플릿을 확인해 보세요.</p>
       <div class="meta-grid">
-        <div class="meta-box"><strong>12문항</strong>4지선다</div>
+        <div class="meta-box"><strong>12문항</strong>3축 진단</div>
         <div class="meta-box"><strong>8가지</strong>일꾼 유형</div>
         <div class="meta-box"><strong>결과 카드</strong>이미지 저장</div>
       </div>
       <button id="btn-start" class="btn btn-primary">테스트 시작하기</button>
     </section>
 
-    <!-- Quiz Screen -->
     <section id="screen-quiz" class="card hidden">
       <div class="progress-wrap">
         <div class="progress-top">
@@ -290,6 +295,7 @@
         </div>
         <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
       </div>
+      <div id="axis-tag" class="axis-tag"></div>
       <h2 id="q-title" class="q-title"></h2>
       <div id="choices" class="choices"></div>
       <p id="error-msg" class="error-msg">12문항을 모두 선택해야 결과를 볼 수 있어요.</p>
@@ -299,11 +305,10 @@
       </div>
     </section>
 
-    <!-- Result Screen -->
     <section id="screen-result" class="card hidden">
       <div class="result-hero">
+        <div id="r-code" class="result-code"></div>
         <div id="r-emoji" class="result-emoji"></div>
-        <div style="font-size:13px;opacity:0.9;">나의 업무 스타일 유형</div>
         <h2 id="r-title" class="result-type"></h2>
         <p id="r-tagline" class="result-tagline"></p>
       </div>
@@ -343,244 +348,246 @@
       <button id="btn-retry" class="btn btn-primary" style="margin-top:12px;">나도 테스트 해보기 / 다시 하기</button>
     </section>
 
-    <footer>© GeoSearchLab · 업무 스타일 테스트</footer>
+    <footer>© GeoSearchLab · 내 업무 스타일 테스트</footer>
   </div>
 
   <div id="toast" class="toast">복사되었습니다!</div>
 
   <script>
-    // 8가지 결과 유형 데이터 (뮤즈 확정 원고 반영 가능 구조)
     const TYPES = {
-      driver: {
-        key: "driver",
-        emoji: "🚀",
-        name: "돌격형 추진 일꾼",
-        tagline: "일단 해보고 부딪히며 길을 여는 실행력 끝판왕",
-        summary: "완벽한 계획보다 빠른 실행을 중시합니다. 막힌 일이 있으면 가장 먼저 손대고, 팀이 멈춰 있을 때 속도를 끌어올리는 엔진 역할을 합니다.",
-        strengths: [
-          "결정이 내려지면 망설임 없이 바로 착수하는 추진력",
-          "작은 실패에도 빠르게 방향을 수정해 다시 밀어붙이는 회복력",
-          "마감 압박 속에서도 결과물을 끝까지 뽑아내는 돌파력"
-        ],
-        weakness: "세부 검수나 사전 합의 없이 앞서 나가다가 중간에 재작업이 생기거나 동료와 보폭이 어긋날 수 있어요.",
-        collab: "큰 그림과 방향을 정리해 주는 기획형·분석형 동료와 짝을 이루면 최고의 성과를 냅니다.",
-        tool: "반복 알림과 보고를 자동화해 실행에만 집중하세요! [n8n·Make 업무 자동화 템플릿 10종] 중 '주문·결제 알림'과 '주간 리포트 자동 생성'을 추천합니다."
-      },
-      planner: {
-        key: "planner",
-        emoji: "🗺️",
-        name: "설계형 기획 일꾼",
-        tagline: "전체 구조와 순서를 먼저 그려야 직성이 풀리는 전략가",
-        summary: "일을 시작하기 전에 목적, 범위, 우선순위를 먼저 정리합니다. 큰 프로젝트에서도 전체 로드맵과 단계별 체크포인트를 깔끔하게 세웁니다.",
-        strengths: [
-          "복잡한 요구사항을 핵심 목표와 단계별 과제로 구조화하는 능력",
-          "리스크와 병목 지점을 미리 짚어 시행착오를 줄이는 시야",
-          "회의나 문서의 맥락을 한눈에 정리해 팀 방향을 맞추는 힘"
-        ],
-        weakness: "완벽한 설계도를 그리느라 착수 타이밍이 늦어지거나, 예외 변수 앞에서 결정을 미룰 수 있어요.",
-        collab: "추진형 동료에게 초안을 넘겨 실행 속도를 높이고, 꼼꼼형에게 세부 검증을 맡기면 좋습니다.",
-        tool: "회의 일정이 잡히면 자동으로 노션 회의록을 만들어 주는 [회의 일정→노션 기록 워크플로]와 프로젝트 간트차트 템플릿을 추천합니다."
-      },
-      detail: {
-        key: "detail",
-        emoji: "🔍",
-        name: "완결형 꼼꼼 일꾼",
-        tagline: "오타 하나, 숫자 한 자리도 놓치지 않는 품질 수호자",
-        summary: "남들이 대충 넘기는 디테일과 예외 케이스를 정확히 잡아냅니다. 맡긴 일은 마감 퀄리티가 일정해 주변에서 가장 신뢰받는 편입니다.",
-        strengths: [
-          "숫자·문서·규격의 오차와 누락을 잡아내는 높은 정확도",
-          "체크리스트와 기준표를 만들어 일관된 품질을 유지하는 습관",
-          "계약·정산·납품처럼 실수가 치명적인 업무에서의 안정감"
-        ],
-        weakness: "작은 완성도에 에너지를 많이 써서 일정이 빠듯할 때 번아웃이 오거나, 전체 진도가 느려 보일 수 있어요.",
-        collab: "명확한 마감선과 '80% 완성 기준'을 함께 합의해 주는 협업 환경에서 빛납니다.",
-        tool: "수동 정리 실수를 없애는 [구글폼 리드→시트 정규화] 및 [파일 업로드→드라이브 자동 정리] 템플릿을 추천합니다."
-      },
-      collab: {
-        key: "collab",
-        emoji: "🤝",
-        name: "연결형 협업 일꾼",
-        tagline: "사람과 맥락을 이어 팀 전체를 움직이게 만드는 윤활유",
-        summary: "혼자 잘하는 것보다 팀이 같이 잘 굴러가게 만드는 데 강합니다. 상대방의 입장을 빨리 파악하고 막힌 커뮤니케이션을 부드럽게 풉니다.",
-        strengths: [
-          "서로 다른 직군·성향의 의견을 조율해 합의를 끌어내는 소통력",
-          "상대방이 놓친 맥락이나 필요한 정보를 먼저 챙겨주는 센스",
-          "팀 분위기를 안정시키고 협업 피로도를 낮추는 공감 능력"
-        ],
-        weakness: "남의 부탁을 거절하기 어려워 본인의 핵심 업무 시간이 쪼개지거나, 갈등 상황에서 결론을 내기 망설일 수 있어요.",
-        collab: "고객 응대, 대외 조율, 다부서 협업이 많은 프로젝트에서 핵심 허브 역할을 합니다.",
-        tool: "문의 분류와 답장 초안을 AI가 먼저 잡아주는 [Gmail 문의 분류·답장 초안] 워크플로를 쓰면 소통 부담이 크게 줄어듭니다."
-      },
-      analyst: {
-        key: "analyst",
-        emoji: "📊",
-        name: "근거형 분석 일꾼",
-        tagline: "감보다 데이터와 인과관계로 설득하는 논리왕",
-        summary: "왜 이 일이 잘됐고 왜 막혔는지 데이터와 사실로 따져 봅니다. 근거가 분명할 때 가장 자신 있게 움직이며, 허점을 논리적으로 짚어냅니다.",
-        strengths: [
-          "수치·지표·사례를 바탕으로 핵심 원인을 빠르게 찾아내는 통찰력",
-          "감정에 휘둘리지 않고 객관적인 대안을 비교·선정하는 판단력",
-          "설득력 있는 리포트와 비교표를 만들어 의사결정을 돕는 능력"
-        ],
-        weakness: "충분한 데이터가 모이지 않은 초기 단계에서 확신이 서지 않아 결정을 유보할 수 있어요.",
-        collab: "직관이 빠른 창의형이나 추진형에게 근거 데이터를 붙여 실행 성공률을 높여 줍니다.",
-        tool: "매주 실적을 자동 집계해 주는 [주간 리포트 자동 생성]과 [댓글·리뷰 수집 알림] 템플릿으로 분석 시간을 아끼세요."
-      },
-      creative: {
-        key: "creative",
-        emoji: "💡",
-        name: "발상형 창의 일꾼",
-        tagline: "남들과 다른 각도로 새로운 판을 짜는 아이디어 뱅크",
-        summary: "정해진 틀을 그대로 따르기보다 '더 재밌고 새로운 방법'을 찾습니다. 막힌 문제에서도 의외의 우회로나 신선한 콘텐츠 포맷을 잘 떠올립니다.",
-        strengths: [
-          "기존 관행을 깨고 새로운 기획·콘텐츠 아이디어를 내는 발상력",
-          "트렌드 변화와 사람들의 흥미 포인트를 빠르게 포착하는 감각",
-          "복잡한 개념을 쉽고 매력적인 스토리로 풀어내는 표현력"
-        ],
-        weakness: "아이디어가 계속 쏟아지다 보니 마무리가 약해지거나, 반복적인 운영·정리 업무에 금방 지루함을 느낄 수 있어요.",
-        collab: "아이디어를 현실 일정으로 묶어주는 기획형·꼼꼼형 파트너와 함께하면 폭발적인 시너지가 납니다.",
-        tool: "콘텐츠 재가공 수고를 덜어주는 [유튜브 업로드→SNS 알림]과 [블로그 RSS→SNS 재가공] 자동화 팩을 추천합니다."
-      },
-      steady: {
-        key: "steady",
-        emoji: "🛡️",
-        name: "루틴형 안정 일꾼",
-        tagline: "매일 흔들림 없이 약속된 결과를 쌓아 올리는 믿음직한 축",
-        summary: "큰 기복 없이 꾸준한 페이스로 일을 굴립니다. 예측 가능한 시스템과 루틴 안에서 가장 높은 집중력을 발휘하며 조직의 기본기를 지킵니다.",
-        strengths: [
-          "정해진 주기와 절차를 흔들림 없이 끝까지 지켜내는 꾸준함",
-          "갑작스러운 상황에서도 당황하지 않고 차분히 대응하는 평정심",
-          "장기 프로젝트나 운영 업무에서 신뢰를 쌓는 성실함"
-        ],
-        weakness: "급격한 방향 전환이나 규칙이 없는 애매한 상황에서는 적응하는 데 시간이 더 걸릴 수 있어요.",
-        collab: "루틴을 자동화해 두고 예외 상황 처리에 집중할 때 가장 안정적으로 성장합니다.",
-        tool: "매일 반복되는 파일·문의 관리를 시스템에 맡기는 [웹사이트 문의→시트·메일 동시 기록] 템플릿을 추천합니다."
-      },
-      multi: {
-        key: "multi",
+      ESR: {
+        key: "ESR",
         emoji: "⚡",
-        name: "유연형 멀티 일꾼",
-        tagline: "상황에 따라 기획·실행·소통을 오가는 만능 올라운더",
-        summary: "어떤 역할이 비어도 빈자리를 빠르게 메울 수 있습니다. 여러 업무를 동시에 굴리면서도 맥락을 잃지 않고, 1인 프로젝트나 스타트업 환경에 특히 강합니다.",
+        name: "번개 해결사",
+        tagline: "일단 만들고 보며 속도로 승부하는 타입",
+        summary: "복잡한 회의나 긴 준비보다 빠른 실행과 혼자만의 집중력으로 결과를 뽑아내는 스타일입니다. 성과와 속도가 명확할 때 가장 빛납니다.",
         strengths: [
-          "새로운 툴과 업무 방식을 빠르게 익혀 바로 실전에 쓰는 적응력",
-          "여러 가지 일을 병행하면서도 우선순위를 전환하는 멀티태스킹",
-          "기획부터 제작·운영까지 혼자서도 한 사이클을 돌리는 자생력"
+          "새 업무가 떨어지면 누구보다 빠르게 첫 프로토타입을 만드는 실행력",
+          "혼자 파고들어 막힌 문제를 단시간에 해결하는 집중력",
+          "수치와 효율을 기준으로 불필요한 과정을 과감히 쳐내는 결단력"
         ],
-        weakness: "이것저것 다 맡다 보니 본인의 대표 전문성이 흐려지거나, 동시 작업이 많아져 집중력이 분산될 수 있어요.",
-        collab: "자동화 파이프라인으로 손이 가는 반복 업무를 덜어내면 전략적인 일에 집중할 수 있습니다.",
-        tool: "1인 다역을 돕는 [n8n·Make 업무 자동화 템플릿 10종 올인원 팩]으로 나만의 자동화 비서를 세팅해 보세요."
+        weakness: "속도에 집중하다 보니 주변 사람과의 맥락 공유나 사전 합의가 빠져 재작업이 생길 수 있어요.",
+        collab: "큰 그림을 정리해 주는 설계자(PSR/PTR)에게 요구사항만 받아 단독 실행할 때 최고 효율이 납니다.",
+        tool: "반복 수작업을 통째로 줄여주는 [n8n·Make 업무 자동화 템플릿 10종] 중 '주문·결제 알림'과 '주간 리포트 자동 생성'을 추천합니다."
+      },
+      ESH: {
+        key: "ESH",
+        emoji: "🛠️",
+        name: "든든한 해결사",
+        tagline: "빠르게 움직이되 주변 사람까지 챙기는 타입",
+        summary: "실행 속도는 빠르지만 혼자 달리는 와중에도 동료와 고객이 불편하지 않은지 살핍니다. 믿고 맡길 수 있는 실무형 에이스입니다.",
+        strengths: [
+          "맡은 일을 빠르게 처리하면서도 상대방의 입장을 배려하는 센스",
+          "혼자 집중해서 깔끔한 결과물을 만들어내는 안정된 실무력",
+          "모두가 편하게 쓸 수 있도록 마감 디테일까지 챙기는 책임감"
+        ],
+        weakness: "남의 부탁까지 빠르게 떠안다 보면 본인 일정이 과부하에 걸릴 수 있어요.",
+        collab: "고객 응대, 1인 운영, 소규모 팀의 핵심 실무 담당으로 특히 강점을 발휘합니다.",
+        tool: "문의 분류와 답장 초안을 자동화해 주는 [Gmail 문의 분류·답장 초안] 워크플로를 쓰면 배려와 속도를 동시에 챙길 수 있습니다."
+      },
+      ETR: {
+        key: "ETR",
+        emoji: "🚀",
+        name: "추진 대장",
+        tagline: "팀을 끌고 가며 결과를 만들어내는 타입",
+        summary: "사람들과 부딪히며 속도를 끌어올리는 행동파 리더입니다. 회의가 길어지면 바로 역할을 나누고 목표 수치까지 팀을 밀어붙입니다.",
+        strengths: [
+          "실시간 소통으로 팀의 실행 속도를 즉각 끌어올리는 추진력",
+          "성과와 효율을 중심으로 우선순위를 빠르게 정리하는 돌파력",
+          "현장 변수 앞에서도 팀원들을 독려해 마감을 지켜내는 리더십"
+        ],
+        weakness: "다그치는 것처럼 보이지 않도록 팀원의 컨디션과 세부 검토 시간을 한 번 더 챙기면 좋습니다.",
+        collab: "차분히 계획을 세워주는 치밀한 설계자(PSR)나 조율하는 리더(PTH)와 짝을 이루면 완벽합니다.",
+        tool: "팀 알림과 진행 공유를 자동화하는 [웹사이트 문의→시트·메일 동시 기록] 및 [유튜브 업로드→SNS 알림] 팩을 추천합니다."
+      },
+      ETH: {
+        key: "ETH",
+        emoji: "🔥",
+        name: "에너지 메이커",
+        tagline: "함께할 때 속도와 분위기를 동시에 올리는 타입",
+        summary: "사람들과 말하면서 아이디어를 키우고 바로 실행으로 옮깁니다. 팀에 활력을 불어넣으며 모두가 즐겁게 일하게 만드는 분위기 메이커입니다.",
+        strengths: [
+          "대화와 협업을 통해 아이디어를 즉시 실행으로 연결하는 에너지",
+          "팀 분위기를 밝게 만들고 모두가 만족하는 접점을 찾는 친화력",
+          "새로운 툴과 시도를 두려워하지 않고 빠르게 테스트하는 유연함"
+        ],
+        weakness: "여러 일에 동시에 불이 붙다 보니 문서 정리나 마무리 검수 단계가 흐려질 수 있어요.",
+        collab: "콘텐츠 기획, 마케팅, 커뮤니티 운영, 초기 스타트업 협업 환경에서 가장 빛납니다.",
+        tool: "블로그·SNS 콘텐츠 재가공을 자동화하는 [블로그 RSS→SNS 재가공] 워크플로로 실행 에너지를 아끼세요."
+      },
+      PSR: {
+        key: "PSR",
+        emoji: "📐",
+        name: "치밀한 설계자",
+        tagline: "계획과 수치로 완성도를 높이는 타입",
+        summary: "시작 전에 전체 구조와 기준을 세우고 혼자 차분히 완성도를 끌어올립니다. 감보다 근거, 속도보다 정확도를 중시하는 신뢰의 아이콘입니다.",
+        strengths: [
+          "전체 순서와 예외 케이스를 미리 설계해 시행착오를 줄이는 치밀함",
+          "데이터와 수치로 판단해 빈틈없는 결과물을 만드는 논리력",
+          "조용히 몰입해 높은 품질의 산출물을 끝까지 뽑아내는 완결성"
+        ],
+        weakness: "완벽한 기준을 세우느라 착수 타이밍이 늦어지거나, 빠른 실험이 필요한 일에서 답답함을 느낄 수 있어요.",
+        collab: "먼저 치고 나가는 번개 해결사(ESR)나 추진 대장(ETR)에게 기준표를 쥐여주면 시너지가 폭발합니다.",
+        tool: "데이터 집계와 파일 정리를 규칙대로 자동화하는 [구글폼 리드→시트 정규화] 및 [드라이브 자동 정리] 템플릿을 추천합니다."
+      },
+      PSH: {
+        key: "PSH",
+        emoji: "🌿",
+        name: "세심한 설계자",
+        tagline: "꼼꼼히 준비하면서 사람 마음까지 읽는 타입",
+        summary: "차분하게 혼자 준비하면서도 '이걸 받는 사람이 편할까?'를 먼저 생각합니다. 문서 하나를 써도 배려와 완성도가 함께 묻어납니다.",
+        strengths: [
+          "사전 계획 단계부터 사용자의 불편함과 감정을 짚어내는 세심함",
+          "조용한 집중 속에서 오차 없이 꼼꼼하게 마감하는 성실함",
+          "갈등을 줄이고 모두가 안심할 수 있는 안정적인 기준을 만드는 힘"
+        ],
+        weakness: "상대방 반응이 걱정되어 결정을 미루거나, 혼자 너무 많은 디테일을 떠안고 지칠 수 있어요.",
+        collab: "문서화, UX·가이드 작성, 고객 경험 설계처럼 디테일과 공감이 모두 필요한 일에 딱 맞습니다.",
+        tool: "반복 응대와 리뷰 관리를 깔끔하게 도와주는 [댓글·리뷰 수집 알림] 워크플로를 추천합니다."
+      },
+      PTR: {
+        key: "PTR",
+        emoji: "🧭",
+        name: "전략 지휘관",
+        tagline: "큰 그림을 짜고 팀을 배치하는 타입",
+        summary: "협업 속에서도 냉철한 기준과 로드맵을 잃지 않습니다. 각자의 강점에 맞게 일을 나누고 목표 지표에 맞춰 팀을 운영하는 전략가입니다.",
+        strengths: [
+          "목표와 우선순위를 명확히 세워 팀 전체의 낭비를 줄이는 기획력",
+          "사람들과 소통하며 적재적소에 역할을 배치하는 조율 감각",
+          "성과 지표를 중심으로 프로젝트 방향을 끝까지 관리하는 통제력"
+        ],
+        weakness: "효율과 계획이 어긋날 때 예민해질 수 있으니, 중간 과정의 작은 시행착오를 허용하면 더 좋습니다.",
+        collab: "실행력이 강한 추진 대장(ETR)이나 번개 해결사(ESR)와 함께할 때 대규모 프로젝트도 거뜬히 굴립니다.",
+        tool: "회의 일정부터 노션 기록까지 한 번에 연결하는 [회의 일정→노션 기록]과 [주간 리포트 자동 생성] 팩을 추천합니다."
+      },
+      PTH: {
+        key: "PTH",
+        emoji: "🤝",
+        name: "조율하는 리더",
+        tagline: "계획과 관계의 균형으로 팀을 이끄는 타입",
+        summary: "체계적인 준비와 따뜻한 소통을 모두 놓치지 않습니다. 서로 다른 의견이 부딪힐 때 모두가 납득할 수 있는 합의안과 일정을 만들어냅니다.",
+        strengths: [
+          "사람들의 의견을 경청하면서도 현실적인 실행 순서로 정리하는 능력",
+          "협업 과정에서 생기는 오해와 마찰을 부드럽게 푸는 조율력",
+          "장기 프로젝트에서도 팀의 신뢰와 페이스를 꾸준히 유지하는 안정감"
+        ],
+        weakness: "모든 사람을 만족시키려다 보면 결론을 내리는 데 시간이 오래 걸릴 수 있어요.",
+        collab: "다부서 협업, 프로젝트 매니징, 파트너십 조율처럼 사람과 일정이 얽힌 일에서 대체 불가능한 역할을 합니다.",
+        tool: "팀 소통과 일정·문의 관리를 한곳에 모으는 [n8n·Make 업무 자동화 템플릿 10종 올인원 팩]을 추천합니다."
       }
     };
 
-    // 12문항 × 4지선다 (각 선택지별 8유형 가중치)
+    // 3축 각 4문항 (동점 2:2이면 해당 축 첫 문항 선택을 따름)
     const QUESTIONS = [
+      // 축1: 실행 속도 (E / P)
       {
-        q: "새로운 프로젝트나 업무를 처음 맡았을 때, 가장 먼저 하는 행동은?",
+        axis: "axis1",
+        axisLabel: "축 1 · 실행 속도",
+        q: "새 업무를 받으면?",
         choices: [
-          { text: "일단 작게라도 바로 시작해서 부딪혀 본다", w: { driver: 3, multi: 1 } },
-          { text: "전체 목표와 단계별 일정을 문서로 먼저 짠다", w: { planner: 3, analyst: 1 } },
-          { text: "참고 자료와 성공/실패 데이터부터 찾아본다", w: { analyst: 3, detail: 1 } },
-          { text: "함께 일할 사람들과 기대치·역할을 먼저 맞춘다", w: { collab: 3, steady: 1 } }
+          { text: "바로 첫 결과물부터 만든다", code: "E" },
+          { text: "전체 순서부터 짠다", code: "P" }
         ]
       },
       {
-        q: "마감이 코앞으로 다가왔는데 예상치 못한 문제가 터졌다면?",
+        axis: "axis1",
+        axisLabel: "축 1 · 실행 속도",
+        q: "마감이 촉박하면?",
         choices: [
-          { text: "대안을 빠르게 정해 당장 뚫고 나간다", w: { driver: 3, multi: 1 } },
-          { text: "체크리스트를 다시 훑어 치명적 실수부터 막는다", w: { detail: 3, steady: 1 } },
-          { text: "기존 틀을 벗어난 우회 아이디어로 해결책을 찾는다", w: { creative: 3, multi: 1 } },
-          { text: "유관자들에게 상황을 공유하고 우선순위를 재조정한다", w: { collab: 2, planner: 2 } }
+          { text: "핵심부터 일단 제출한다", code: "E" },
+          { text: "우선순위 표부터 만든다", code: "P" }
         ]
       },
       {
-        q: "회의 시간, 내가 가장 자주 맡게 되는 역할은?",
+        axis: "axis1",
+        axisLabel: "축 1 · 실행 속도",
+        q: "새 도구를 고를 때?",
         choices: [
-          { text: "그래서 결론이 뭐고 누가 언제까지 할지 정리하기", w: { planner: 2, driver: 2 } },
-          { text: "앞뒤 숫자가 맞는지, 빠진 조건은 없는지 짚어주기", w: { analyst: 2, detail: 2 } },
-          { text: "분위기를 풀고 모두의 의견이 나오게 연결하기", w: { collab: 3, steady: 1 } },
-          { text: "남들이 생각 못 한 새로운 콘셉트나 관점 던지기", w: { creative: 3, multi: 1 } }
+          { text: "써보면서 판단한다", code: "E" },
+          { text: "비교해 보고 결정한다", code: "P" }
         ]
       },
       {
-        q: "매일 반복되는 루틴 업무를 마주할 때 내 속마음은?",
+        axis: "axis1",
+        axisLabel: "축 1 · 실행 속도",
+        q: "회의가 끝나면?",
         choices: [
-          { text: "정해진 순서대로 실수 없이 끝내면 마음이 편하다", w: { steady: 3, detail: 1 } },
-          { text: "지루해서 이걸 줄이거나 자동화할 방법을 찾게 된다", w: { multi: 2, creative: 2 } },
-          { text: "효율 지표를 따져 불필요한 단계를 덜어내고 싶다", w: { analyst: 3, planner: 1 } },
-          { text: "빨리 해치우고 더 임팩트 있는 새 일로 넘어가고 싶다", w: { driver: 3, creative: 1 } }
+          { text: "바로 착수한다", code: "E" },
+          { text: "할 일을 정리한 뒤 착수한다", code: "P" }
+        ]
+      },
+      // 축2: 협업 방식 (S / T)
+      {
+        axis: "axis2",
+        axisLabel: "축 2 · 협업 방식",
+        q: "집중이 잘되는 환경은?",
+        choices: [
+          { text: "조용히 혼자", code: "S" },
+          { text: "사람들과 주고받으며", code: "T" }
         ]
       },
       {
-        q: "내가 가장 스트레스를 받는 업무 상황은?",
+        axis: "axis2",
+        axisLabel: "축 2 · 협업 방식",
+        q: "막히면?",
         choices: [
-          { text: "결정이 안 나고 회의만 길어지며 실행이 멈춰 있을 때", w: { driver: 3, multi: 1 } },
-          { text: "기준이나 근거도 없이 감으로만 일을 밀어붙일 때", w: { analyst: 2, detail: 2 } },
-          { text: "목표와 역할이 매일 바뀌어 루틴이 무너질 때", w: { steady: 3, planner: 1 } },
-          { text: "팀 내 소통이 막혀 서로 오해가 쌓일 때", w: { collab: 3, steady: 1 } }
+          { text: "혼자 파고든다", code: "S" },
+          { text: "바로 물어본다", code: "T" }
         ]
       },
       {
-        q: "동료에게 가장 자주 듣는 칭찬은 어떤 쪽인가요?",
+        axis: "axis2",
+        axisLabel: "축 2 · 협업 방식",
+        q: "아이디어는?",
         choices: [
-          { text: "\"일 처리 속도가 진짜 빠르시네요!\"", w: { driver: 3, multi: 1 } },
-          { text: "\"어떻게 이런 디테일까지 다 챙기셨어요?\"", w: { detail: 3, steady: 1 } },
-          { text: "\"설명이나 정리가 한눈에 딱 들어와요\"", w: { planner: 2, analyst: 2 } },
-          { text: "\"아이디어가 진짜 신선하고 센스 있어요\"", w: { creative: 3, collab: 1 } }
+          { text: "혼자 정리한 뒤 공유한다", code: "S" },
+          { text: "말하면서 발전시킨다", code: "T" }
         ]
       },
       {
-        q: "여러 업무가 동시에 몰렸을 때 처리하는 방식은?",
+        axis: "axis2",
+        axisLabel: "축 2 · 협업 방식",
+        q: "피드백은?",
         choices: [
-          { text: "중요도와 긴급도 표를 그려 순서대로 하나씩 깬다", w: { planner: 3, steady: 1 } },
-          { text: "여기저기 오가며 급한 불부터 동시에 처리한다", w: { multi: 3, driver: 1 } },
-          { text: "가장 확실히 점수 딸 핵심 1건에 화력을 집중한다", w: { driver: 2, analyst: 2 } },
-          { text: "혼자 끙끙대지 않고 협업 가능한 파트를 빠르게 나눈다", w: { collab: 3, planner: 1 } }
+          { text: "문서로 차분히 받는 게 좋다", code: "S" },
+          { text: "실시간 대화가 좋다", code: "T" }
+        ]
+      },
+      // 축3: 판단 기준 (R / H)
+      {
+        axis: "axis3",
+        axisLabel: "축 3 · 판단 기준",
+        q: "좋은 결과란?",
+        choices: [
+          { text: "수치와 속도가 나오는 것", code: "R" },
+          { text: "모두가 만족하는 것", code: "H" }
         ]
       },
       {
-        q: "새로운 AI 도구나 업무 툴이 나왔을 때 나의 반응은?",
+        axis: "axis3",
+        axisLabel: "축 3 · 판단 기준",
+        q: "선택이 갈리면?",
         choices: [
-          { text: "당장 깔아보고 내 업무에 바로 써먹을 곳을 찾는다", w: { multi: 3, creative: 1 } },
-          { text: "실제 비용·정확도·보안 기준이 맞는지 먼저 검증한다", w: { analyst: 2, detail: 2 } },
-          { text: "팀 전체가 쓰기 좋은 가이드와 워크플로로 정리한다", w: { planner: 2, collab: 2 } },
-          { text: "검증된 기존 방식이 안정적이면 굳이 급히 바꾸지 않는다", w: { steady: 3, detail: 1 } }
+          { text: "효율 높은 쪽", code: "R" },
+          { text: "모두가 편한 쪽", code: "H" }
         ]
       },
       {
-        q: "보고서나 제안서를 작성할 때 가장 신경 쓰는 부분은?",
+        axis: "axis3",
+        axisLabel: "축 3 · 판단 기준",
+        q: "듣기 기쁜 칭찬은?",
         choices: [
-          { text: "읽는 사람이 바로 고개 끄덕일 명확한 수치와 근거", w: { analyst: 3, detail: 1 } },
-          { text: "첫 페이지부터 시선을 끄는 스토리와 차별화 포인트", w: { creative: 3, driver: 1 } },
-          { text: "오탈자·표 정렬·숫자 합계까지 완벽한 마감 상태", w: { detail: 3, steady: 1 } },
-          { text: "상대방의 니즈와 다음 액션이 바로 보이는 실용성", w: { collab: 2, planner: 2 } }
+          { text: "\"일 처리 빠르다\"", code: "R" },
+          { text: "\"함께 일하기 좋다\"", code: "H" }
         ]
       },
       {
-        q: "예상치 못한 빈 시간이 2시간 생겼다면 무엇을 할까요?",
+        axis: "axis3",
+        axisLabel: "축 3 · 판단 기준",
+        q: "프로젝트가 끝나면?",
         choices: [
-          { text: "미뤄둔 잡무와 밀린 정리를 깔끔하게 비운다", w: { detail: 2, steady: 2 } },
-          { text: "평소 해보고 싶던 새 아이디어나 사이드 실험을 해본다", w: { creative: 2, multi: 2 } },
-          { text: "다음 주 일정과 우선순위를 미리 재정비한다", w: { planner: 3, analyst: 1 } },
-          { text: "동료·거래처 안부를 챙기거나 밀린 연락에 답한다", w: { collab: 3, driver: 1 } }
-        ]
-      },
-      {
-        q: "일할 때 내가 가장 보람을 느끼는 순간은?",
-        choices: [
-          { text: "목표했던 수치와 성과가 실제로 달성됐을 때", w: { driver: 2, analyst: 2 } },
-          { text: "누구도 흠잡을 곳 없는 완벽한 결과물을 넘겼을 때", w: { detail: 3, steady: 1 } },
-          { text: "내 아이디어가 실제 반응과 호응을 얻었을 때", w: { creative: 3, collab: 1 } },
-          { text: "복잡했던 일이 매끄러운 시스템으로 자리 잡았을 때", w: { planner: 2, multi: 2 } }
-        ]
-      },
-      {
-        q: "나를 한 단어로 표현하는 일꾼 캐릭터를 고른다면?",
-        choices: [
-          { text: "앞장서서 문을 여는 돌파형 리더", w: { driver: 3, planner: 1 } },
-          { text: "빈틈없이 챙기는 장인형 전문가", w: { detail: 3, analyst: 1 } },
-          { text: "어디서든 제 몫을 해내는 만능 해결사", w: { multi: 3, collab: 1 } },
-          { text: "판을 새로 짜는 크리에이티브 메이커", w: { creative: 3, steady: 1 } }
+          { text: "성과를 정리한다", code: "R" },
+          { text: "고생한 사람들을 챙긴다", code: "H" }
         ]
       }
     ];
@@ -595,6 +602,7 @@
     const elCounter = document.getElementById("q-counter");
     const elPercent = document.getElementById("q-percent");
     const elFill = document.getElementById("progress-fill");
+    const elAxisTag = document.getElementById("axis-tag");
     const elQTitle = document.getElementById("q-title");
     const elChoices = document.getElementById("choices");
     const elErr = document.getElementById("error-msg");
@@ -622,6 +630,7 @@
       const pct = Math.round((num / QUESTIONS.length) * 100);
       elPercent.textContent = `${pct}%`;
       elFill.style.width = `${pct}%`;
+      elAxisTag.textContent = item.axisLabel;
       elQTitle.textContent = item.q;
       elErr.style.display = "none";
 
@@ -639,7 +648,7 @@
               currentIdx++;
               renderQuestion();
             }
-          }, 160);
+          }, 150);
         };
         elChoices.appendChild(btn);
       });
@@ -648,25 +657,25 @@
       elNext.textContent = currentIdx === QUESTIONS.length - 1 ? "결과 보기" : "다음";
     }
 
+    function pickAxisCode(startIdx, aCode, bCode) {
+      let aCount = 0;
+      let bCount = 0;
+      for (let i = startIdx; i < startIdx + 4; i++) {
+        const chosen = QUESTIONS[i].choices[answers[i]].code;
+        if (chosen === aCode) aCount++;
+        else bCount++;
+      }
+      if (aCount > bCount) return aCode;
+      if (bCount > aCount) return bCode;
+      // 동점(2:2)이면 그 축 첫 문항 선택을 따름
+      return QUESTIONS[startIdx].choices[answers[startIdx]].code;
+    }
+
     function calculateResultKey() {
-      const scores = {};
-      Object.keys(TYPES).forEach((k) => (scores[k] = 0));
-      answers.forEach((choiceIdx, qIdx) => {
-        if (choiceIdx === null) return;
-        const w = QUESTIONS[qIdx].choices[choiceIdx].w;
-        Object.entries(w).forEach(([k, val]) => {
-          scores[k] = (scores[k] || 0) + val;
-        });
-      });
-      let bestKey = "driver";
-      let bestScore = -1;
-      Object.entries(scores).forEach(([k, s]) => {
-        if (s > bestScore) {
-          bestScore = s;
-          bestKey = k;
-        }
-      });
-      return bestKey;
+      const ax1 = pickAxisCode(0, "E", "P");
+      const ax2 = pickAxisCode(4, "S", "T");
+      const ax3 = pickAxisCode(8, "R", "H");
+      return ax1 + ax2 + ax3;
     }
 
     function drawResultCard(typeObj) {
@@ -688,7 +697,7 @@
 
       ctx.fillStyle = "#c7d2fe";
       ctx.font = "bold 24px sans-serif";
-      ctx.fillText("내 업무 스타일 테스트 결과", 52, 82);
+      ctx.fillText(`내 업무 스타일 테스트 결과 · ${typeObj.key}`, 52, 82);
 
       ctx.font = "86px sans-serif";
       ctx.fillText(typeObj.emoji, 52, 200);
@@ -698,10 +707,9 @@
       ctx.fillText(typeObj.name, 52, 278);
 
       ctx.fillStyle = "#e0e7ff";
-      ctx.font = "24px sans-serif";
+      ctx.font = "23px sans-serif";
       ctx.fillText(typeObj.tagline, 52, 326);
 
-      // White card box
       ctx.fillStyle = "#ffffff";
       roundRect(ctx, 44, 370, w - 88, 430, 24);
       ctx.fill();
@@ -711,19 +719,19 @@
       ctx.fillText("핵심 강점 3가지", 76, 424);
 
       ctx.fillStyle = "#1e293b";
-      ctx.font = "21px sans-serif";
-      let y = 472;
+      ctx.font = "20px sans-serif";
+      let y = 470;
       typeObj.strengths.forEach((s, idx) => {
-        y = wrapCanvasText(ctx, `${idx + 1}. ${s}`, 76, y, w - 152, 30);
-        y += 14;
+        y = wrapCanvasText(ctx, `${idx + 1}. ${s}`, 76, y, w - 152, 28);
+        y += 12;
       });
 
       ctx.fillStyle = "#9a3412";
       ctx.font = "bold 22px sans-serif";
       ctx.fillText("주의할 점", 76, y + 18);
       ctx.fillStyle = "#475569";
-      ctx.font = "20px sans-serif";
-      wrapCanvasText(ctx, typeObj.weakness, 76, y + 54, w - 152, 28);
+      ctx.font = "19px sans-serif";
+      wrapCanvasText(ctx, typeObj.weakness, 76, y + 52, w - 152, 27);
 
       ctx.fillStyle = "#c7d2fe";
       ctx.font = "bold 20px sans-serif";
@@ -760,8 +768,9 @@
     }
 
     function renderResult(typeKey) {
-      const t = TYPES[typeKey] || TYPES.driver;
+      const t = TYPES[typeKey] || TYPES.ESR;
       activeResultType = t;
+      document.getElementById("r-code").textContent = t.key;
       document.getElementById("r-emoji").textContent = t.emoji;
       document.getElementById("r-title").textContent = t.name;
       document.getElementById("r-tagline").textContent = t.tagline;
@@ -845,7 +854,7 @@
     };
 
     document.getElementById("btn-kakao-share").onclick = async () => {
-      const title = activeResultType ? `나는 [${activeResultType.name}]! 내 업무 스타일 테스트` : "내 업무 스타일 테스트";
+      const title = activeResultType ? `나는 [${activeResultType.key} ${activeResultType.name}]! 내 업무 스타일 테스트` : "내 업무 스타일 테스트";
       if (navigator.share) {
         try {
           await navigator.share({ title, text: `${title} — 12문항으로 나의 일꾼 유형을 확인해 보세요!`, url: window.location.href });
@@ -870,10 +879,9 @@
       renderQuestion();
     };
 
-    // 공유 링크(?result=driver 등)로 들어온 경우 결과 바로 표시 + 하단 '나도 테스트 해보기' 가능
     (function init() {
       const params = new URLSearchParams(window.location.search);
-      const r = params.get("result");
+      const r = (params.get("result") || "").toUpperCase();
       if (r && TYPES[r]) {
         renderResult(r);
       } else {
