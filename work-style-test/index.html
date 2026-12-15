@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 업무 스타일 테스트 — 나는 어떤 일꾼일까?</title>
+  <meta name="description" content="12문항 3분 테스트로 알아보는 나의 업무 스타일! 8가지 일꾼 유형별 강점, 주의점, 잘 맞는 협업 스타일과 추천 자동화 도구를 확인하세요." />
+  <meta property="og:title" content="내 업무 스타일 테스트 — 나는 어떤 일꾼일까?" />
+  <meta property="og:description" content="12문항 3분! 나의 일꾼 유형과 강점, 딱 맞는 업무 자동화 추천까지 확인해 보세요." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #10b981;
+      --warn-bg: #fff7ed;
+      --warn-text: #9a3412;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      min-height: 100vh;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 26px;
+      line-height: 1.3;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 18px 0 22px;
+      text-align: center;
+    }
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 13px;
+    }
+    .meta-box strong { display: block; font-size: 15px; color: var(--primary); }
+
+    /* Quiz */
+    .progress-wrap { margin-bottom: 18px; }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .q-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 16px;
+      line-height: 1.45;
+    }
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .choice-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .error-msg {
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Result */
+    .result-hero {
+      text-align: center;
+      padding: 22px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .result-emoji { font-size: 46px; line-height: 1; margin-bottom: 8px; }
+    .result-type { font-size: 26px; font-weight: 800; margin: 4px 0; }
+    .result-tagline { font-size: 14px; color: #e0e7ff; margin: 0; }
+    .section {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .section h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--primary-dark);
+    }
+    .section ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .section li + li { margin-top: 4px; }
+    .section.warn {
+      background: var(--warn-bg);
+      border-color: #fed7aa;
+    }
+    .section.warn h3 { color: var(--warn-text); }
+    .cta-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+    }
+    .cta-box h3 { margin: 0 0 6px; font-size: 16px; color: #166534; }
+    .cta-box p { margin: 0 0 12px; font-size: 14px; color: #14532d; }
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .card-preview {
+      margin-top: 16px;
+      text-align: center;
+    }
+    .card-preview canvas {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Start Screen -->
+    <section id="screen-start" class="card">
+      <span class="badge">무료 업무 성향 진단 · 3분 완성</span>
+      <h1>내 업무 스타일 테스트<br>나는 어떤 일꾼일까?</h1>
+      <p class="sub">12개의 실무 상황 질문에 답하면 8가지 일꾼 유형 중 나의 스타일과 강점, 주의점, 딱 맞는 자동화 템플릿을 바로 알려드려요.</p>
+      <div class="meta-grid">
+        <div class="meta-box"><strong>12문항</strong>4지선다</div>
+        <div class="meta-box"><strong>8가지</strong>일꾼 유형</div>
+        <div class="meta-box"><strong>결과 카드</strong>이미지 저장</div>
+      </div>
+      <button id="btn-start" class="btn btn-primary">테스트 시작하기</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="screen-quiz" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="q-counter">Q1 / 12</span>
+          <span id="q-percent">8%</span>
+        </div>
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+      <h2 id="q-title" class="q-title"></h2>
+      <div id="choices" class="choices"></div>
+      <p id="error-msg" class="error-msg">12문항을 모두 선택해야 결과를 볼 수 있어요.</p>
+      <div class="nav-row">
+        <button id="btn-prev" class="btn btn-secondary">이전</button>
+        <button id="btn-next" class="btn btn-primary">다음</button>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="screen-result" class="card hidden">
+      <div class="result-hero">
+        <div id="r-emoji" class="result-emoji"></div>
+        <div style="font-size:13px;opacity:0.9;">나의 업무 스타일 유형</div>
+        <h2 id="r-title" class="result-type"></h2>
+        <p id="r-tagline" class="result-tagline"></p>
+      </div>
+
+      <p id="r-summary" style="font-size:15px;color:#334155;margin:0 0 8px;"></p>
+
+      <div class="section">
+        <h3>💪 핵심 강점 3가지</h3>
+        <ul id="r-strengths"></ul>
+      </div>
+
+      <div class="section warn">
+        <h3>⚠️ 약점 및 주의할 점</h3>
+        <p id="r-weakness" style="margin:0;font-size:14px;color:#7c2d12;"></p>
+      </div>
+
+      <div class="section">
+        <h3>🤝 잘 맞는 업무 &amp; 협업 스타일</h3>
+        <p id="r-collab" style="margin:0;font-size:14px;color:#334155;"></p>
+      </div>
+
+      <div class="cta-box">
+        <h3>🛠️ 이 유형에 딱 맞는 추천 도구·템플릿</h3>
+        <p id="r-tool"></p>
+        <a id="r-cta-link" class="btn btn-primary" href="https://kmong.com/@%EC%A7%80%EC%98%A4%EC%84%9C%EC%B9%98%EB%9E%A9" target="_blank" rel="noopener">추천 자동화·업무 템플릿 보러가기 →</a>
+      </div>
+
+      <div class="card-preview">
+        <canvas id="share-canvas" width="720" height="900"></canvas>
+      </div>
+
+      <div class="share-grid">
+        <button id="btn-save-img" class="btn btn-outline">📸 결과 카드 저장</button>
+        <button id="btn-copy-link" class="btn btn-secondary">🔗 결과 링크 복사</button>
+      </div>
+      <button id="btn-kakao-share" class="btn btn-secondary" style="margin-top:10px;background:#fee500;color:#191919;">💬 공유하기 (모바일 시트)</button>
+      <button id="btn-retry" class="btn btn-primary" style="margin-top:12px;">나도 테스트 해보기 / 다시 하기</button>
+    </section>
+
+    <footer>© GeoSearchLab · 업무 스타일 테스트</footer>
+  </div>
+
+  <div id="toast" class="toast">복사되었습니다!</div>
+
+  <script>
+    // 8가지 결과 유형 데이터 (뮤즈 확정 원고 반영 가능 구조)
+    const TYPES = {
+      driver: {
+        key: "driver",
+        emoji: "🚀",
+        name: "돌격형 추진 일꾼",
+        tagline: "일단 해보고 부딪히며 길을 여는 실행력 끝판왕",
+        summary: "완벽한 계획보다 빠른 실행을 중시합니다. 막힌 일이 있으면 가장 먼저 손대고, 팀이 멈춰 있을 때 속도를 끌어올리는 엔진 역할을 합니다.",
+        strengths: [
+          "결정이 내려지면 망설임 없이 바로 착수하는 추진력",
+          "작은 실패에도 빠르게 방향을 수정해 다시 밀어붙이는 회복력",
+          "마감 압박 속에서도 결과물을 끝까지 뽑아내는 돌파력"
+        ],
+        weakness: "세부 검수나 사전 합의 없이 앞서 나가다가 중간에 재작업이 생기거나 동료와 보폭이 어긋날 수 있어요.",
+        collab: "큰 그림과 방향을 정리해 주는 기획형·분석형 동료와 짝을 이루면 최고의 성과를 냅니다.",
+        tool: "반복 알림과 보고를 자동화해 실행에만 집중하세요! [n8n·Make 업무 자동화 템플릿 10종] 중 '주문·결제 알림'과 '주간 리포트 자동 생성'을 추천합니다."
+      },
+      planner: {
+        key: "planner",
+        emoji: "🗺️",
+        name: "설계형 기획 일꾼",
+        tagline: "전체 구조와 순서를 먼저 그려야 직성이 풀리는 전략가",
+        summary: "일을 시작하기 전에 목적, 범위, 우선순위를 먼저 정리합니다. 큰 프로젝트에서도 전체 로드맵과 단계별 체크포인트를 깔끔하게 세웁니다.",
+        strengths: [
+          "복잡한 요구사항을 핵심 목표와 단계별 과제로 구조화하는 능력",
+          "리스크와 병목 지점을 미리 짚어 시행착오를 줄이는 시야",
+          "회의나 문서의 맥락을 한눈에 정리해 팀 방향을 맞추는 힘"
+        ],
+        weakness: "완벽한 설계도를 그리느라 착수 타이밍이 늦어지거나, 예외 변수 앞에서 결정을 미룰 수 있어요.",
+        collab: "추진형 동료에게 초안을 넘겨 실행 속도를 높이고, 꼼꼼형에게 세부 검증을 맡기면 좋습니다.",
+        tool: "회의 일정이 잡히면 자동으로 노션 회의록을 만들어 주는 [회의 일정→노션 기록 워크플로]와 프로젝트 간트차트 템플릿을 추천합니다."
+      },
+      detail: {
+        key: "detail",
+        emoji: "🔍",
+        name: "완결형 꼼꼼 일꾼",
+        tagline: "오타 하나, 숫자 한 자리도 놓치지 않는 품질 수호자",
+        summary: "남들이 대충 넘기는 디테일과 예외 케이스를 정확히 잡아냅니다. 맡긴 일은 마감 퀄리티가 일정해 주변에서 가장 신뢰받는 편입니다.",
+        strengths: [
+          "숫자·문서·규격의 오차와 누락을 잡아내는 높은 정확도",
+          "체크리스트와 기준표를 만들어 일관된 품질을 유지하는 습관",
+          "계약·정산·납품처럼 실수가 치명적인 업무에서의 안정감"
+        ],
+        weakness: "작은 완성도에 에너지를 많이 써서 일정이 빠듯할 때 번아웃이 오거나, 전체 진도가 느려 보일 수 있어요.",
+        collab: "명확한 마감선과 '80% 완성 기준'을 함께 합의해 주는 협업 환경에서 빛납니다.",
+        tool: "수동 정리 실수를 없애는 [구글폼 리드→시트 정규화] 및 [파일 업로드→드라이브 자동 정리] 템플릿을 추천합니다."
+      },
+      collab: {
+        key: "collab",
+        emoji: "🤝",
+        name: "연결형 협업 일꾼",
+        tagline: "사람과 맥락을 이어 팀 전체를 움직이게 만드는 윤활유",
+        summary: "혼자 잘하는 것보다 팀이 같이 잘 굴러가게 만드는 데 강합니다. 상대방의 입장을 빨리 파악하고 막힌 커뮤니케이션을 부드럽게 풉니다.",
+        strengths: [
+          "서로 다른 직군·성향의 의견을 조율해 합의를 끌어내는 소통력",
+          "상대방이 놓친 맥락이나 필요한 정보를 먼저 챙겨주는 센스",
+          "팀 분위기를 안정시키고 협업 피로도를 낮추는 공감 능력"
+        ],
+        weakness: "남의 부탁을 거절하기 어려워 본인의 핵심 업무 시간이 쪼개지거나, 갈등 상황에서 결론을 내기 망설일 수 있어요.",
+        collab: "고객 응대, 대외 조율, 다부서 협업이 많은 프로젝트에서 핵심 허브 역할을 합니다.",
+        tool: "문의 분류와 답장 초안을 AI가 먼저 잡아주는 [Gmail 문의 분류·답장 초안] 워크플로를 쓰면 소통 부담이 크게 줄어듭니다."
+      },
+      analyst: {
+        key: "analyst",
+        emoji: "📊",
+        name: "근거형 분석 일꾼",
+        tagline: "감보다 데이터와 인과관계로 설득하는 논리왕",
+        summary: "왜 이 일이 잘됐고 왜 막혔는지 데이터와 사실로 따져 봅니다. 근거가 분명할 때 가장 자신 있게 움직이며, 허점을 논리적으로 짚어냅니다.",
+        strengths: [
+          "수치·지표·사례를 바탕으로 핵심 원인을 빠르게 찾아내는 통찰력",
+          "감정에 휘둘리지 않고 객관적인 대안을 비교·선정하는 판단력",
+          "설득력 있는 리포트와 비교표를 만들어 의사결정을 돕는 능력"
+        ],
+        weakness: "충분한 데이터가 모이지 않은 초기 단계에서 확신이 서지 않아 결정을 유보할 수 있어요.",
+        collab: "직관이 빠른 창의형이나 추진형에게 근거 데이터를 붙여 실행 성공률을 높여 줍니다.",
+        tool: "매주 실적을 자동 집계해 주는 [주간 리포트 자동 생성]과 [댓글·리뷰 수집 알림] 템플릿으로 분석 시간을 아끼세요."
+      },
+      creative: {
+        key: "creative",
+        emoji: "💡",
+        name: "발상형 창의 일꾼",
+        tagline: "남들과 다른 각도로 새로운 판을 짜는 아이디어 뱅크",
+        summary: "정해진 틀을 그대로 따르기보다 '더 재밌고 새로운 방법'을 찾습니다. 막힌 문제에서도 의외의 우회로나 신선한 콘텐츠 포맷을 잘 떠올립니다.",
+        strengths: [
+          "기존 관행을 깨고 새로운 기획·콘텐츠 아이디어를 내는 발상력",
+          "트렌드 변화와 사람들의 흥미 포인트를 빠르게 포착하는 감각",
+          "복잡한 개념을 쉽고 매력적인 스토리로 풀어내는 표현력"
+        ],
+        weakness: "아이디어가 계속 쏟아지다 보니 마무리가 약해지거나, 반복적인 운영·정리 업무에 금방 지루함을 느낄 수 있어요.",
+        collab: "아이디어를 현실 일정으로 묶어주는 기획형·꼼꼼형 파트너와 함께하면 폭발적인 시너지가 납니다.",
+        tool: "콘텐츠 재가공 수고를 덜어주는 [유튜브 업로드→SNS 알림]과 [블로그 RSS→SNS 재가공] 자동화 팩을 추천합니다."
+      },
+      steady: {
+        key: "steady",
+        emoji: "🛡️",
+        name: "루틴형 안정 일꾼",
+        tagline: "매일 흔들림 없이 약속된 결과를 쌓아 올리는 믿음직한 축",
+        summary: "큰 기복 없이 꾸준한 페이스로 일을 굴립니다. 예측 가능한 시스템과 루틴 안에서 가장 높은 집중력을 발휘하며 조직의 기본기를 지킵니다.",
+        strengths: [
+          "정해진 주기와 절차를 흔들림 없이 끝까지 지켜내는 꾸준함",
+          "갑작스러운 상황에서도 당황하지 않고 차분히 대응하는 평정심",
+          "장기 프로젝트나 운영 업무에서 신뢰를 쌓는 성실함"
+        ],
+        weakness: "급격한 방향 전환이나 규칙이 없는 애매한 상황에서는 적응하는 데 시간이 더 걸릴 수 있어요.",
+        collab: "루틴을 자동화해 두고 예외 상황 처리에 집중할 때 가장 안정적으로 성장합니다.",
+        tool: "매일 반복되는 파일·문의 관리를 시스템에 맡기는 [웹사이트 문의→시트·메일 동시 기록] 템플릿을 추천합니다."
+      },
+      multi: {
+        key: "multi",
+        emoji: "⚡",
+        name: "유연형 멀티 일꾼",
+        tagline: "상황에 따라 기획·실행·소통을 오가는 만능 올라운더",
+        summary: "어떤 역할이 비어도 빈자리를 빠르게 메울 수 있습니다. 여러 업무를 동시에 굴리면서도 맥락을 잃지 않고, 1인 프로젝트나 스타트업 환경에 특히 강합니다.",
+        strengths: [
+          "새로운 툴과 업무 방식을 빠르게 익혀 바로 실전에 쓰는 적응력",
+          "여러 가지 일을 병행하면서도 우선순위를 전환하는 멀티태스킹",
+          "기획부터 제작·운영까지 혼자서도 한 사이클을 돌리는 자생력"
+        ],
+        weakness: "이것저것 다 맡다 보니 본인의 대표 전문성이 흐려지거나, 동시 작업이 많아져 집중력이 분산될 수 있어요.",
+        collab: "자동화 파이프라인으로 손이 가는 반복 업무를 덜어내면 전략적인 일에 집중할 수 있습니다.",
+        tool: "1인 다역을 돕는 [n8n·Make 업무 자동화 템플릿 10종 올인원 팩]으로 나만의 자동화 비서를 세팅해 보세요."
+      }
+    };
+
+    // 12문항 × 4지선다 (각 선택지별 8유형 가중치)
+    const QUESTIONS = [
+      {
+        q: "새로운 프로젝트나 업무를 처음 맡았을 때, 가장 먼저 하는 행동은?",
+        choices: [
+          { text: "일단 작게라도 바로 시작해서 부딪혀 본다", w: { driver: 3, multi: 1 } },
+          { text: "전체 목표와 단계별 일정을 문서로 먼저 짠다", w: { planner: 3, analyst: 1 } },
+          { text: "참고 자료와 성공/실패 데이터부터 찾아본다", w: { analyst: 3, detail: 1 } },
+          { text: "함께 일할 사람들과 기대치·역할을 먼저 맞춘다", w: { collab: 3, steady: 1 } }
+        ]
+      },
+      {
+        q: "마감이 코앞으로 다가왔는데 예상치 못한 문제가 터졌다면?",
+        choices: [
+          { text: "대안을 빠르게 정해 당장 뚫고 나간다", w: { driver: 3, multi: 1 } },
+          { text: "체크리스트를 다시 훑어 치명적 실수부터 막는다", w: { detail: 3, steady: 1 } },
+          { text: "기존 틀을 벗어난 우회 아이디어로 해결책을 찾는다", w: { creative: 3, multi: 1 } },
+          { text: "유관자들에게 상황을 공유하고 우선순위를 재조정한다", w: { collab: 2, planner: 2 } }
+        ]
+      },
+      {
+        q: "회의 시간, 내가 가장 자주 맡게 되는 역할은?",
+        choices: [
+          { text: "그래서 결론이 뭐고 누가 언제까지 할지 정리하기", w: { planner: 2, driver: 2 } },
+          { text: "앞뒤 숫자가 맞는지, 빠진 조건은 없는지 짚어주기", w: { analyst: 2, detail: 2 } },
+          { text: "분위기를 풀고 모두의 의견이 나오게 연결하기", w: { collab: 3, steady: 1 } },
+          { text: "남들이 생각 못 한 새로운 콘셉트나 관점 던지기", w: { creative: 3, multi: 1 } }
+        ]
+      },
+      {
+        q: "매일 반복되는 루틴 업무를 마주할 때 내 속마음은?",
+        choices: [
+          { text: "정해진 순서대로 실수 없이 끝내면 마음이 편하다", w: { steady: 3, detail: 1 } },
+          { text: "지루해서 이걸 줄이거나 자동화할 방법을 찾게 된다", w: { multi: 2, creative: 2 } },
+          { text: "효율 지표를 따져 불필요한 단계를 덜어내고 싶다", w: { analyst: 3, planner: 1 } },
+          { text: "빨리 해치우고 더 임팩트 있는 새 일로 넘어가고 싶다", w: { driver: 3, creative: 1 } }
+        ]
+      },
+      {
+        q: "내가 가장 스트레스를 받는 업무 상황은?",
+        choices: [
+          { text: "결정이 안 나고 회의만 길어지며 실행이 멈춰 있을 때", w: { driver: 3, multi: 1 } },
+          { text: "기준이나 근거도 없이 감으로만 일을 밀어붙일 때", w: { analyst: 2, detail: 2 } },
+          { text: "목표와 역할이 매일 바뀌어 루틴이 무너질 때", w: { steady: 3, planner: 1 } },
+          { text: "팀 내 소통이 막혀 서로 오해가 쌓일 때", w: { collab: 3, steady: 1 } }
+        ]
+      },
+      {
+        q: "동료에게 가장 자주 듣는 칭찬은 어떤 쪽인가요?",
+        choices: [
+          { text: "\"일 처리 속도가 진짜 빠르시네요!\"", w: { driver: 3, multi: 1 } },
+          { text: "\"어떻게 이런 디테일까지 다 챙기셨어요?\"", w: { detail: 3, steady: 1 } },
+          { text: "\"설명이나 정리가 한눈에 딱 들어와요\"", w: { planner: 2, analyst: 2 } },
+          { text: "\"아이디어가 진짜 신선하고 센스 있어요\"", w: { creative: 3, collab: 1 } }
+        ]
+      },
+      {
+        q: "여러 업무가 동시에 몰렸을 때 처리하는 방식은?",
+        choices: [
+          { text: "중요도와 긴급도 표를 그려 순서대로 하나씩 깬다", w: { planner: 3, steady: 1 } },
+          { text: "여기저기 오가며 급한 불부터 동시에 처리한다", w: { multi: 3, driver: 1 } },
+          { text: "가장 확실히 점수 딸 핵심 1건에 화력을 집중한다", w: { driver: 2, analyst: 2 } },
+          { text: "혼자 끙끙대지 않고 협업 가능한 파트를 빠르게 나눈다", w: { collab: 3, planner: 1 } }
+        ]
+      },
+      {
+        q: "새로운 AI 도구나 업무 툴이 나왔을 때 나의 반응은?",
+        choices: [
+          { text: "당장 깔아보고 내 업무에 바로 써먹을 곳을 찾는다", w: { multi: 3, creative: 1 } },
+          { text: "실제 비용·정확도·보안 기준이 맞는지 먼저 검증한다", w: { analyst: 2, detail: 2 } },
+          { text: "팀 전체가 쓰기 좋은 가이드와 워크플로로 정리한다", w: { planner: 2, collab: 2 } },
+          { text: "검증된 기존 방식이 안정적이면 굳이 급히 바꾸지 않는다", w: { steady: 3, detail: 1 } }
+        ]
+      },
+      {
+        q: "보고서나 제안서를 작성할 때 가장 신경 쓰는 부분은?",
+        choices: [
+          { text: "읽는 사람이 바로 고개 끄덕일 명확한 수치와 근거", w: { analyst: 3, detail: 1 } },
+          { text: "첫 페이지부터 시선을 끄는 스토리와 차별화 포인트", w: { creative: 3, driver: 1 } },
+          { text: "오탈자·표 정렬·숫자 합계까지 완벽한 마감 상태", w: { detail: 3, steady: 1 } },
+          { text: "상대방의 니즈와 다음 액션이 바로 보이는 실용성", w: { collab: 2, planner: 2 } }
+        ]
+      },
+      {
+        q: "예상치 못한 빈 시간이 2시간 생겼다면 무엇을 할까요?",
+        choices: [
+          { text: "미뤄둔 잡무와 밀린 정리를 깔끔하게 비운다", w: { detail: 2, steady: 2 } },
+          { text: "평소 해보고 싶던 새 아이디어나 사이드 실험을 해본다", w: { creative: 2, multi: 2 } },
+          { text: "다음 주 일정과 우선순위를 미리 재정비한다", w: { planner: 3, analyst: 1 } },
+          { text: "동료·거래처 안부를 챙기거나 밀린 연락에 답한다", w: { collab: 3, driver: 1 } }
+        ]
+      },
+      {
+        q: "일할 때 내가 가장 보람을 느끼는 순간은?",
+        choices: [
+          { text: "목표했던 수치와 성과가 실제로 달성됐을 때", w: { driver: 2, analyst: 2 } },
+          { text: "누구도 흠잡을 곳 없는 완벽한 결과물을 넘겼을 때", w: { detail: 3, steady: 1 } },
+          { text: "내 아이디어가 실제 반응과 호응을 얻었을 때", w: { creative: 3, collab: 1 } },
+          { text: "복잡했던 일이 매끄러운 시스템으로 자리 잡았을 때", w: { planner: 2, multi: 2 } }
+        ]
+      },
+      {
+        q: "나를 한 단어로 표현하는 일꾼 캐릭터를 고른다면?",
+        choices: [
+          { text: "앞장서서 문을 여는 돌파형 리더", w: { driver: 3, planner: 1 } },
+          { text: "빈틈없이 챙기는 장인형 전문가", w: { detail: 3, analyst: 1 } },
+          { text: "어디서든 제 몫을 해내는 만능 해결사", w: { multi: 3, collab: 1 } },
+          { text: "판을 새로 짜는 크리에이티브 메이커", w: { creative: 3, steady: 1 } }
+        ]
+      }
+    ];
+
+    let currentIdx = 0;
+    const answers = new Array(QUESTIONS.length).fill(null);
+    let activeResultType = null;
+
+    const elStart = document.getElementById("screen-start");
+    const elQuiz = document.getElementById("screen-quiz");
+    const elResult = document.getElementById("screen-result");
+    const elCounter = document.getElementById("q-counter");
+    const elPercent = document.getElementById("q-percent");
+    const elFill = document.getElementById("progress-fill");
+    const elQTitle = document.getElementById("q-title");
+    const elChoices = document.getElementById("choices");
+    const elErr = document.getElementById("error-msg");
+    const elPrev = document.getElementById("btn-prev");
+    const elNext = document.getElementById("btn-next");
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function showScreen(name) {
+      elStart.classList.toggle("hidden", name !== "start");
+      elQuiz.classList.toggle("hidden", name !== "quiz");
+      elResult.classList.toggle("hidden", name !== "result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[currentIdx];
+      const num = currentIdx + 1;
+      elCounter.textContent = `Q${num} / ${QUESTIONS.length}`;
+      const pct = Math.round((num / QUESTIONS.length) * 100);
+      elPercent.textContent = `${pct}%`;
+      elFill.style.width = `${pct}%`;
+      elQTitle.textContent = item.q;
+      elErr.style.display = "none";
+
+      elChoices.innerHTML = "";
+      item.choices.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn" + (answers[currentIdx] === idx ? " selected" : "");
+        btn.textContent = c.text;
+        btn.onclick = () => {
+          answers[currentIdx] = idx;
+          renderQuestion();
+          setTimeout(() => {
+            if (currentIdx < QUESTIONS.length - 1) {
+              currentIdx++;
+              renderQuestion();
+            }
+          }, 160);
+        };
+        elChoices.appendChild(btn);
+      });
+
+      elPrev.style.visibility = currentIdx === 0 ? "hidden" : "visible";
+      elNext.textContent = currentIdx === QUESTIONS.length - 1 ? "결과 보기" : "다음";
+    }
+
+    function calculateResultKey() {
+      const scores = {};
+      Object.keys(TYPES).forEach((k) => (scores[k] = 0));
+      answers.forEach((choiceIdx, qIdx) => {
+        if (choiceIdx === null) return;
+        const w = QUESTIONS[qIdx].choices[choiceIdx].w;
+        Object.entries(w).forEach(([k, val]) => {
+          scores[k] = (scores[k] || 0) + val;
+        });
+      });
+      let bestKey = "driver";
+      let bestScore = -1;
+      Object.entries(scores).forEach(([k, s]) => {
+        if (s > bestScore) {
+          bestScore = s;
+          bestKey = k;
+        }
+      });
+      return bestKey;
+    }
+
+    function drawResultCard(typeObj) {
+      const canvas = document.getElementById("share-canvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#1e1b4b");
+      grad.addColorStop(1, "#4338ca");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "rgba(255,255,255,0.1)";
+      ctx.beginPath();
+      ctx.arc(w - 80, 90, 140, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#c7d2fe";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("내 업무 스타일 테스트 결과", 52, 82);
+
+      ctx.font = "86px sans-serif";
+      ctx.fillText(typeObj.emoji, 52, 200);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 46px sans-serif";
+      ctx.fillText(typeObj.name, 52, 278);
+
+      ctx.fillStyle = "#e0e7ff";
+      ctx.font = "24px sans-serif";
+      ctx.fillText(typeObj.tagline, 52, 326);
+
+      // White card box
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, 44, 370, w - 88, 430, 24);
+      ctx.fill();
+
+      ctx.fillStyle = "#4338ca";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("핵심 강점 3가지", 76, 424);
+
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "21px sans-serif";
+      let y = 472;
+      typeObj.strengths.forEach((s, idx) => {
+        y = wrapCanvasText(ctx, `${idx + 1}. ${s}`, 76, y, w - 152, 30);
+        y += 14;
+      });
+
+      ctx.fillStyle = "#9a3412";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("주의할 점", 76, y + 18);
+      ctx.fillStyle = "#475569";
+      ctx.font = "20px sans-serif";
+      wrapCanvasText(ctx, typeObj.weakness, 76, y + 54, w - 152, 28);
+
+      ctx.fillStyle = "#c7d2fe";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText("나도 해보기 → geolab-biiiiz.github.io/webtools/work-style-test/", 52, 854);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
+      let line = "";
+      for (const ch of text) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxW && line.length > 0) {
+          ctx.fillText(line, x, y);
+          line = ch;
+          y += lineH;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, y);
+        y += lineH;
+      }
+      return y;
+    }
+
+    function renderResult(typeKey) {
+      const t = TYPES[typeKey] || TYPES.driver;
+      activeResultType = t;
+      document.getElementById("r-emoji").textContent = t.emoji;
+      document.getElementById("r-title").textContent = t.name;
+      document.getElementById("r-tagline").textContent = t.tagline;
+      document.getElementById("r-summary").textContent = t.summary;
+
+      const ul = document.getElementById("r-strengths");
+      ul.innerHTML = "";
+      t.strengths.forEach((s) => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        ul.appendChild(li);
+      });
+
+      document.getElementById("r-weakness").textContent = t.weakness;
+      document.getElementById("r-collab").textContent = t.collab;
+      document.getElementById("r-tool").textContent = t.tool;
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("result", t.key);
+      window.history.replaceState({}, "", url.toString());
+
+      showScreen("result");
+      drawResultCard(t);
+    }
+
+    document.getElementById("btn-start").onclick = () => {
+      currentIdx = 0;
+      answers.fill(null);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("result");
+      window.history.replaceState({}, "", url.toString());
+      showScreen("quiz");
+      renderQuestion();
+    };
+
+    elPrev.onclick = () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    };
+
+    elNext.onclick = () => {
+      if (answers[currentIdx] === null) {
+        elErr.textContent = "현재 문항의 보기를 선택해 주세요.";
+        elErr.style.display = "block";
+        return;
+      }
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        const missing = answers.findIndex((v) => v === null);
+        if (missing !== -1) {
+          currentIdx = missing;
+          renderQuestion();
+          elErr.textContent = `아직 답하지 않은 ${missing + 1}번 문항이 있어요. 12문항을 모두 선택해 주세요.`;
+          elErr.style.display = "block";
+          return;
+        }
+        renderResult(calculateResultKey());
+      }
+    };
+
+    document.getElementById("btn-save-img").onclick = () => {
+      const canvas = document.getElementById("share-canvas");
+      const link = document.createElement("a");
+      link.download = `work-style-${activeResultType ? activeResultType.key : "result"}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("결과 카드 이미지를 저장했어요!");
+    };
+
+    document.getElementById("btn-copy-link").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("결과 링크를 복사했어요!");
+      } catch {
+        showToast("주소창의 링크를 복사해 주세요.");
+      }
+    };
+
+    document.getElementById("btn-kakao-share").onclick = async () => {
+      const title = activeResultType ? `나는 [${activeResultType.name}]! 내 업무 스타일 테스트` : "내 업무 스타일 테스트";
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: `${title} — 12문항으로 나의 일꾼 유형을 확인해 보세요!`, url: window.location.href });
+        } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast("링크를 복사했어요! 카카오톡 등에 붙여넣어 공유하세요.");
+        } catch {
+          showToast("주소창 링크를 복사해 공유해 주세요.");
+        }
+      }
+    };
+
+    document.getElementById("btn-retry").onclick = () => {
+      currentIdx = 0;
+      answers.fill(null);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("result");
+      window.history.replaceState({}, "", url.toString());
+      showScreen("quiz");
+      renderQuestion();
+    };
+
+    // 공유 링크(?result=driver 등)로 들어온 경우 결과 바로 표시 + 하단 '나도 테스트 해보기' 가능
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const r = params.get("result");
+      if (r && TYPES[r]) {
+        renderResult(r);
+      } else {
+        showScreen("start");
+      }
+    })();
+  </script>
+</body>
+</html>
