@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뽀모도로 타이머 — 25분 집중, 5분 휴식</title><meta name="description" content="25분 집중하고 5분 쉬는 뽀모도로 타이머입니다. 집중·휴식 시간을 바꿀 수 있고 종료 시 알림음이 울립니다."><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}.wrap{max-width:780px;margin:0 auto;padding:24px 16px 48px}h1{font-size:26px;margin:8px 0 4px}.sub{color:#64748b;margin:0 0 20px;font-size:15px}label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}input,textarea,select{width:100%;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}textarea{min-height:180px;line-height:1.6;resize:vertical;font-family:ui-monospace,monospace}input:focus,textarea:focus,select:focus{outline:2px solid #2563eb;border-color:transparent}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}.stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center}.stat b{display:block;font-size:22px;color:#2563eb;word-break:break-all}.stat span{font-size:13px;color:#64748b}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{flex:1;min-width:110px;padding:12px;font-size:15px;font-weight:700;border:0;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer}button.ghost{background:#e2e8f0;color:#334155}button.active{background:#1d4ed8}.big{font-size:64px;font-weight:800;text-align:center;color:#2563eb;margin:20px 0;font-variant-numeric:tabular-nums}.phase{text-align:center;font-size:18px;font-weight:700}.err{color:#dc2626;font-size:14px;margin-top:10px;min-height:20px}.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}@media(max-width:480px){h1{font-size:22px}.big{font-size:48px}}</style></head>
+<body><div class="wrap"><h1>뽀모도로 타이머</h1><p class="sub">25분 집중, 5분 휴식. 시간이 끝나면 알림음이 울리고 자동으로 다음 단계로 넘어갑니다.</p>
+<div class="phase" id="phase">집중 시간</div><div class="big" id="time">25:00</div>
+<div class="row"><button id="startBtn">시작</button><button id="pauseBtn" class="ghost">일시정지</button><button id="resetBtn" class="ghost">초기화</button></div>
+<label>집중 시간 (분)</label><input id="focusMin" type="number" value="25" min="1" max="180">
+<label>휴식 시간 (분)</label><input id="breakMin" type="number" value="5" min="1" max="60">
+<div class="stats"><div class="stat"><b id="cycles">0</b><span>완료한 집중 횟수</span></div></div>
+<!-- 광고 자리: AdSense 등 광고 코드를 여기에 삽입 -->
+<div class="ad" id="ad-slot">광고 자리</div>
+<!-- 제휴 링크 자리: 승인된 상품 링크로 교체 (href="#" 플레이스홀더) -->
+<div class="affiliate" id="affiliate-link"><a href="#" rel="nofollow sponsored">추천 상품 보러 가기</a></div>
+<footer>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</footer>
+</div><script>let mode='focus',remain=25*60,timer=null,cycles=0;const $=id=>document.getElementById(id);
+function render(){$('time').textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');$('phase').textContent=mode==='focus'?'집중 시간':'휴식 시간';$('cycles').textContent=cycles;document.title=$('time').textContent+' '+(mode==='focus'?'집중':'휴식')+' — 뽀모도로 타이머';}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=0.15;o.start();o.stop(c.currentTime+0.6);}catch(e){}}
+function tick(){remain--;if(remain<0){beep();if(mode==='focus'){cycles++;mode='break';remain=Math.max(1,+$('breakMin').value||5)*60;}else{mode='focus';remain=Math.max(1,+$('focusMin').value||25)*60;}}render();}
+$('startBtn').onclick=()=>{if(!timer)timer=setInterval(tick,1000);};
+$('pauseBtn').onclick=()=>{clearInterval(timer);timer=null;};
+$('resetBtn').onclick=()=>{clearInterval(timer);timer=null;mode='focus';cycles=0;remain=Math.max(1,+$('focusMin').value||25)*60;render();};
+$('focusMin').onchange=()=>{if(mode==='focus'&&!timer){remain=Math.max(1,+$('focusMin').value||25)*60;render();}};
+render();</script></body></html>
