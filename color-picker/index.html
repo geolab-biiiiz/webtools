@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>색상 코드 변환기 — HEX·RGB·HSL 변환과 복사</title>
+<meta name="description" content="색상을 고르거나 HEX 코드를 입력하면 RGB, HSL 코드로 변환해 주고 클릭 한 번으로 복사할 수 있는 무료 도구입니다.">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#64748b;margin:0 0 20px;font-size:15px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px}
+.preview{height:140px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:16px;transition:background .1s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=color]{width:72px;height:48px;padding:4px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;cursor:pointer}
+input[type=text]{flex:1;min-width:160px;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;text-transform:uppercase}
+input[type=text]:focus{outline:2px solid #2563eb;border-color:transparent}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.code{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center;cursor:pointer}
+.code b{display:block;font-size:17px;color:#2563eb;word-break:break-all}
+.code span{font-size:13px;color:#64748b}
+.note{color:#64748b;font-size:13px}
+.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}
+.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}
+.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}
+footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}
+@media(max-width:480px){h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>색상 코드 변환기</h1>
+<p class="sub">색상을 고르거나 HEX 코드를 입력하면 RGB·HSL로 바꿔줘요. 코드를 누르면 복사됩니다.</p>
+<div class="card">
+<div class="preview" id="preview"></div>
+<div class="row">
+<input type="color" id="picker" value="#2563eb">
+<input type="text" id="hexInput" value="#2563EB" maxlength="7" spellcheck="false">
+</div>
+</div>
+<div class="codes">
+<div class="code" data-copy><b id="hex">-</b><span>HEX · 눌러서 복사</span></div>
+<div class="code" data-copy><b id="rgb">-</b><span>RGB · 눌러서 복사</span></div>
+<div class="code" data-copy><b id="hsl">-</b><span>HSL · 눌러서 복사</span></div>
+</div>
+<p class="note" id="msg"></p>
+<div class="ad" id="ad-slot">광고 영역</div>
+<div class="affiliate">추천 상품 자리 — <a id="affiliate-link" href="#" rel="nofollow sponsored">자세히 보기</a></div>
+<footer>모든 변환은 브라우저 안에서만 이루어집니다.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function hexToRgb(hex){
+  const m=hex.replace('#','');
+  if(!/^[0-9a-fA-F]{6}$/.test(m))return null;
+  return [0,2,4].map(i=>parseInt(m.slice(i,i+2),16));
+}
+function rgbToHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  const max=Math.max(r,g,b),min=Math.min(r,g,b);
+  let h=0;const l=(max+min)/2;
+  const d=max-min;
+  const s=d===0?0:d/(1-Math.abs(2*l-1));
+  if(d!==0){
+    if(max===r)h=((g-b)/d)%6;
+    else if(max===g)h=(b-r)/d+2;
+    else h=(r-g)/d+4;
+    h*=60;if(h<0)h+=360;
+  }
+  return [Math.round(h),Math.round(s*100),Math.round(l*100)];
+}
+function render(hex){
+  const rgb=hexToRgb(hex);
+  if(!rgb){$('msg').textContent='HEX 코드는 #RRGGBB 형식으로 입력해 주세요.';return;}
+  $('msg').textContent='';
+  const norm='#'+hex.replace('#','').toUpperCase();
+  const [r,g,b]=rgb;
+  const [h,s,l]=rgbToHsl(r,g,b);
+  $('preview').style.background=norm;
+  $('hex').textContent=norm;
+  $('rgb').textContent=`rgb(${r}, ${g}, ${b})`;
+  $('hsl').textContent=`hsl(${h}, ${s}%, ${l}%)`;
+  $('picker').value=norm.toLowerCase();
+}
+$('picker').addEventListener('input',e=>{
+  $('hexInput').value=e.target.value.toUpperCase();
+  render(e.target.value);
+});
+$('hexInput').addEventListener('input',e=>render(e.target.value.trim()));
+document.querySelectorAll('[data-copy]').forEach(el=>{
+  el.addEventListener('click',async()=>{
+    const text=el.querySelector('b').textContent;
+    try{await navigator.clipboard.writeText(text);$('msg').textContent=text+' 복사 완료!';}
+    catch{$('msg').textContent='복사에 실패했어요. 직접 선택해 복사해 주세요.';}
+  });
+});
+render('#2563EB');
+</script>
+</body>
+</html>
