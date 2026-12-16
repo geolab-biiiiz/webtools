@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비밀번호 생성기 — 안전한 랜덤 비밀번호 만들기</title>
+<meta name="description" content="길이와 문자 종류를 골라 안전한 랜덤 비밀번호를 즉시 생성하는 무료 도구입니다. 브라우저 안에서만 생성됩니다.">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#64748b;margin:0 0 20px;font-size:15px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px}
+.out{display:flex;gap:8px}
+.out input{flex:1;min-width:0;padding:14px;font-size:17px;font-family:ui-monospace,monospace;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc}
+button{padding:12px 18px;font-size:15px;font-weight:700;border:0;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer}
+button.ghost{background:#e2e8f0;color:#334155}
+.meter{height:8px;background:#e2e8f0;border-radius:99px;margin:14px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#ef4444;transition:width .2s,background .2s}
+.strength{font-size:13px;color:#64748b}
+label.opt{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:16px;cursor:pointer}
+label.opt input{width:20px;height:20px}
+.lenrow{display:flex;align-items:center;gap:12px;margin:8px 0 4px}
+.lenrow input[type=range]{flex:1}
+.lenrow b{font-size:20px;color:#2563eb;min-width:44px;text-align:right}
+.gen{width:100%;margin-top:16px;padding:15px;font-size:16px}
+.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}
+.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}
+.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}
+footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}
+@media(max-width:480px){h1{font-size:22px}.out{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>비밀번호 생성기</h1>
+<p class="sub">브라우저 안에서만 생성되며 서버로 전송되지 않습니다.</p>
+
+<div class="card">
+<div class="out">
+<input id="pw" type="text" readonly aria-label="생성된 비밀번호">
+<button id="copyBtn" type="button">복사</button>
+</div>
+<div class="meter"><i id="bar"></i></div>
+<div class="strength" id="strengthText">강도: -</div>
+
+<div class="lenrow">
+<span>길이</span>
+<input id="len" type="range" min="6" max="64" value="16">
+<b id="lenVal">16</b>
+</div>
+
+<label class="opt"><input type="checkbox" id="upper" checked> 대문자 (A-Z)</label>
+<label class="opt"><input type="checkbox" id="lower" checked> 소문자 (a-z)</label>
+<label class="opt"><input type="checkbox" id="digits" checked> 숫자 (0-9)</label>
+<label class="opt"><input type="checkbox" id="symbols" checked> 특수문자 (!@#$...)</label>
+<label class="opt"><input type="checkbox" id="noAmbiguous"> 헷갈리는 문자 제외 (0, O, 1, l, I)</label>
+
+<button id="genBtn" type="button" class="gen">새 비밀번호 생성</button>
+</div>
+
+<!-- 광고 자리: AdSense 등 광고 코드를 여기에 삽입 -->
+<div class="ad" id="ad-slot">광고 자리</div>
+
+<!-- 제휴 링크 자리: 승인된 상품 링크로 교체 -->
+<div class="affiliate">
+비밀번호를 안전하게 관리하려면
+<a href="#" id="affiliate-link" rel="nofollow sponsored">비밀번호 관리자 추천 보기 →</a>
+</div>
+
+<footer>무료 온라인 비밀번호 생성기</footer>
+</div>
+
+<script>
+const sets={upper:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',lower:'abcdefghijklmnopqrstuvwxyz',digits:'0123456789',symbols:'!@#$%^&*()-_=+[]{};:,.<>?'};
+const ambiguous=/[0O1lI]/g;
+const pwEl=document.getElementById('pw'),lenEl=document.getElementById('len'),lenVal=document.getElementById('lenVal');
+function randInt(max){
+  const a=new Uint32Array(1),limit=Math.floor(4294967296/max)*max;
+  do{crypto.getRandomValues(a);}while(a[0]>=limit);
+  return a[0]%max;
+}
+function generate(){
+  const noAmb=document.getElementById('noAmbiguous').checked;
+  let pool='',required=[];
+  for(const k of Object.keys(sets)){
+    if(!document.getElementById(k).checked)continue;
+    let s=sets[k]; if(noAmb)s=s.replace(ambiguous,'');
+    if(!s)continue;
+    pool+=s; required.push(s);
+  }
+  if(!pool){pwEl.value='';updateStrength(0,0);return;}
+  const len=+lenEl.value,chars=[];
+  for(const s of required)chars.push(s[randInt(s.length)]);
+  while(chars.length<len)chars.push(pool[randInt(pool.length)]);
+  for(let i=chars.length-1;i>0;i--){const j=randInt(i+1);[chars[i],chars[j]]=[chars[j],chars[i]];}
+  pwEl.value=chars.slice(0,len).join('');
+  updateStrength(len,pool.length);
+}
+function updateStrength(len,poolSize){
+  const bits=poolSize?Math.round(len*Math.log2(poolSize)):0;
+  const bar=document.getElementById('bar'),txt=document.getElementById('strengthText');
+  let label,color,pct;
+  if(bits<40){label='약함';color='#ef4444';pct=25;}
+  else if(bits<65){label='보통';color='#f59e0b';pct=50;}
+  else if(bits<100){label='강함';color='#22c55e';pct=75;}
+  else{label='매우 강함';color='#16a34a';pct=100;}
+  bar.style.width=(bits?pct:0)+'%';bar.style.background=color;
+  txt.textContent=bits?`강도: ${label} (약 ${bits}비트)`:'강도: -';
+}
+lenEl.addEventListener('input',()=>{lenVal.textContent=lenEl.value;generate();});
+document.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',generate));
+document.getElementById('genBtn').addEventListener('click',generate);
+document.getElementById('copyBtn').addEventListener('click',async e=>{
+  if(!pwEl.value)return;
+  try{await navigator.clipboard.writeText(pwEl.value);}
+  catch{pwEl.select();document.execCommand('copy');}
+  e.target.textContent='복사 완료!';
+  setTimeout(()=>e.target.textContent='복사',1500);
+});
+generate();
+</script>
+</body>
+</html>
