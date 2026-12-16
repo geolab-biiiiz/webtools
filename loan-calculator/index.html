@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대출 이자 계산기 — 원리금균등·원금균등·만기일시 상환 비교</title>
+<meta name="description" content="대출 금액, 연 이자율, 기간을 입력하면 원리금균등·원금균등·만기일시 상환 방식별 월 납입액과 총 이자를 계산해 주는 무료 도구입니다.">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#64748b;margin:0 0 20px;font-size:15px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+input:focus,select:focus{outline:2px solid #2563eb;border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:20px;color:#2563eb;word-break:break-all}
+.stat span{font-size:13px;color:#64748b}
+.note{color:#64748b;font-size:13px;line-height:1.6}
+.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}
+.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}
+.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}
+footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}
+@media(max-width:480px){h1{font-size:22px}.stat b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>대출 이자 계산기</h1>
+<p class="sub">금액·금리·기간을 입력하면 월 납입액과 총 이자를 실시간으로 계산해요.</p>
+<div class="card">
+<div class="field"><label for="principal">대출 금액 (원)</label><input type="number" id="principal" value="10000000" min="0" step="100000"></div>
+<div class="field"><label for="rate">연 이자율 (%)</label><input type="number" id="rate" value="5" min="0" step="0.1"></div>
+<div class="field"><label for="months">대출 기간 (개월)</label><input type="number" id="months" value="36" min="1" step="1"></div>
+<div class="field"><label for="type">상환 방식</label>
+<select id="type">
+<option value="equal-payment">원리금균등 (매달 같은 금액)</option>
+<option value="equal-principal">원금균등 (원금 일정, 이자 감소)</option>
+<option value="bullet">만기일시 (이자만 내다 만기에 원금)</option>
+</select></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="monthly">-</b><span id="monthlyLabel">월 납입액</span></div>
+<div class="stat"><b id="interest">-</b><span>총 이자</span></div>
+<div class="stat"><b id="total">-</b><span>총 상환액</span></div>
+</div>
+<p class="note">거치 기간, 중도상환수수료, 변동금리, 일할 계산은 반영하지 않은 단순 계산입니다. 실제 상환액은 금융기관 조건에 따라 달라질 수 있어요.</p>
+<div class="ad" id="ad-slot">광고 영역</div>
+<div class="affiliate">추천 상품 자리 — <a id="affiliate-link" href="#" rel="nofollow sponsored">자세히 보기</a></div>
+<footer>입력한 값은 브라우저 안에서만 계산되며 서버로 전송되지 않습니다.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function update(){
+  const P=parseFloat($('principal').value)||0;
+  const r=(parseFloat($('rate').value)||0)/100/12;
+  const n=Math.max(1,parseInt($('months').value)||1);
+  const type=$('type').value;
+  let monthly,totalInterest,label;
+  if(type==='equal-payment'){
+    monthly=r>0?P*r/(1-Math.pow(1+r,-n)):P/n;
+    totalInterest=monthly*n-P;
+    label='월 납입액 (고정)';
+  }else if(type==='equal-principal'){
+    const principalPart=P/n;
+    monthly=principalPart+P*r;
+    totalInterest=r*P*(n+1)/2;
+    label='첫 달 납입액 (이후 감소)';
+  }else{
+    monthly=P*r;
+    totalInterest=P*r*n;
+    label='월 이자 (만기에 원금 상환)';
+  }
+  $('monthly').textContent=won(monthly);
+  $('monthlyLabel').textContent=label;
+  $('interest').textContent=won(totalInterest);
+  $('total').textContent=won(P+totalInterest);
+}
+['principal','rate','months','type'].forEach(id=>$(id).addEventListener('input',update));
+update();
+</script>
+</body>
+</html>
