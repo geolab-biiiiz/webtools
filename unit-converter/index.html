@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단위 변환기 — 길이·무게·온도·넓이·부피</title>
+<meta name="description" content="길이, 무게, 온도, 넓이, 부피 단위를 실시간으로 변환하는 무료 도구입니다. 평·인치·파운드·화씨 변환 지원.">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#64748b;margin:0 0 20px;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{flex:1;min-width:80px;padding:11px 6px;font-size:15px;font-weight:700;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;cursor:pointer}
+.tabs button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px}
+.field{display:flex;gap:8px}
+.field input{flex:1;min-width:0;padding:14px;font-size:18px;border:1px solid #cbd5e1;border-radius:10px}
+.field select{padding:14px 10px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;max-width:42%}
+.swap{display:block;margin:12px auto;padding:8px 18px;font-size:15px;font-weight:700;border:0;border-radius:99px;background:#e2e8f0;color:#334155;cursor:pointer}
+.result{margin-top:16px;padding:16px;background:#eff6ff;border-radius:12px;text-align:center;font-size:17px}
+.result b{font-size:26px;color:#2563eb;word-break:break-all}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+td{padding:9px 10px;border-bottom:1px solid #e2e8f0}
+td:last-child{text-align:right;font-weight:700;word-break:break-all}
+.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}
+.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}
+.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}
+footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}
+@media(max-width:480px){h1{font-size:22px}.result b{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>단위 변환기</h1>
+<p class="sub">값을 입력하면 모든 단위로 실시간 변환됩니다.</p>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="card">
+<div class="field">
+<input id="value" type="number" inputmode="decimal" value="1" aria-label="변환할 값">
+<select id="from" aria-label="변환 전 단위"></select>
+</div>
+<button class="swap" id="swapBtn" type="button">⇅ 단위 바꾸기</button>
+<div class="field">
+<input id="resultValue" type="text" readonly aria-label="변환 결과">
+<select id="to" aria-label="변환 후 단위"></select>
+</div>
+<div class="result" id="resultText"></div>
+<table id="allTable"></table>
+</div>
+
+<!-- 광고 자리: AdSense 등 광고 코드를 여기에 삽입 -->
+<div class="ad" id="ad-slot">광고 자리</div>
+
+<!-- 제휴 링크 자리: 승인된 상품 링크로 교체 -->
+<div class="affiliate">
+해외 직구·여행 준비 중이라면
+<a href="#" id="affiliate-link" rel="nofollow sponsored">추천 상품 보기 →</a>
+</div>
+
+<footer>무료 온라인 단위 변환기</footer>
+</div>
+
+<script>
+// factor: 기준 단위 1개 = factor (온도는 별도 처리)
+const DATA={
+  '길이':{base:'m',units:{'mm':0.001,'cm':0.01,'m':1,'km':1000,'인치(in)':0.0254,'피트(ft)':0.3048,'야드(yd)':0.9144,'마일(mi)':1609.344}},
+  '무게':{base:'kg',units:{'mg':0.000001,'g':0.001,'kg':1,'t':1000,'온스(oz)':0.028349523125,'파운드(lb)':0.45359237}},
+  '넓이':{base:'㎡',units:{'㎡':1,'평':3.305785,'헥타르(ha)':10000,'㎢':1000000,'제곱피트(ft²)':0.09290304,'에이커(ac)':4046.8564224}},
+  '부피':{base:'L',units:{'mL':0.001,'L':1,'㎥':1000,'갤런(gal)':3.785411784,'컵(cup)':0.2365882365}},
+  '온도':{temp:true,units:{'섭씨(℃)':1,'화씨(℉)':1,'켈빈(K)':1}}
+};
+let cat='길이';
+const tabsEl=document.getElementById('tabs'),fromEl=document.getElementById('from'),toEl=document.getElementById('to'),
+      valEl=document.getElementById('value'),resEl=document.getElementById('resultValue'),
+      resText=document.getElementById('resultText'),tableEl=document.getElementById('allTable');
+
+function toBase(v,unit){
+  if(DATA[cat].temp){
+    if(unit.startsWith('섭씨'))return v;
+    if(unit.startsWith('화씨'))return (v-32)*5/9;
+    return v-273.15;
+  }
+  return v*DATA[cat].units[unit];
+}
+function fromBase(v,unit){
+  if(DATA[cat].temp){
+    if(unit.startsWith('섭씨'))return v;
+    if(unit.startsWith('화씨'))return v*9/5+32;
+    return v+273.15;
+  }
+  return v/DATA[cat].units[unit];
+}
+function fmt(n){
+  if(!isFinite(n))return '-';
+  if(n!==0&&(Math.abs(n)<0.000001||Math.abs(n)>=1e15))return n.toExponential(6);
+  return parseFloat(n.toFixed(10)).toLocaleString('ko-KR',{maximumFractionDigits:10});
+}
+function convert(){
+  const v=parseFloat(valEl.value);
+  const units=Object.keys(DATA[cat].units);
+  if(isNaN(v)){resEl.value='';resText.textContent='값을 입력하세요';tableEl.innerHTML='';return;}
+  const base=toBase(v,fromEl.value);
+  const out=fromBase(base,toEl.value);
+  resEl.value=fmt(out);
+  resText.innerHTML=`${fmt(v)} ${fromEl.value} = <b>${fmt(out)}</b> ${toEl.value}`;
+  tableEl.innerHTML=units.map(u=>`<tr><td>${u}</td><td>${fmt(fromBase(base,u))}</td></tr>`).join('');
+}
+function buildUnits(){
+  const units=Object.keys(DATA[cat].units);
+  fromEl.innerHTML=units.map(u=>`<option>${u}</option>`).join('');
+  toEl.innerHTML=units.map(u=>`<option>${u}</option>`).join('');
+  // 기본 선택: 자주 쓰는 조합
+  const defaults={'길이':['cm','인치(in)'],'무게':['kg','파운드(lb)'],'넓이':['㎡','평'],'부피':['L','갤런(gal)'],'온도':['섭씨(℃)','화씨(℉)']};
+  fromEl.value=defaults[cat][0];toEl.value=defaults[cat][1];
+  convert();
+}
+Object.keys(DATA).forEach(name=>{
+  const b=document.createElement('button');
+  b.type='button';b.textContent=name;
+  if(name===cat)b.className='on';
+  b.addEventListener('click',()=>{
+    cat=name;
+    tabsEl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    buildUnits();
+  });
+  tabsEl.appendChild(b);
+});
+[valEl,fromEl,toEl].forEach(el=>el.addEventListener('input',convert));
+document.getElementById('swapBtn').addEventListener('click',()=>{
+  [fromEl.value,toEl.value]=[toEl.value,fromEl.value];
+  if(resEl.value)valEl.value=resEl.value.replace(/,/g,'');
+  convert();
+});
+buildUnits();
+</script>
+</body>
+</html>
