@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디데이 계산기 — D-Day, 남은 날짜·지난 날짜 계산</title>
+<meta name="description" content="목표 날짜를 고르면 오늘부터 며칠 남았는지(D-), 며칠 지났는지(D+) 바로 계산해주는 무료 디데이 계산기입니다.">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#64748b;margin:0 0 20px;font-size:15px;line-height:1.6}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+input{width:100%;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+input:focus{outline:2px solid #2563eb;border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>div{flex:1;min-width:170px}
+.result{text-align:center;padding:8px 0}
+.dday{font-size:52px;font-weight:800;color:#2563eb;line-height:1.1}
+.result p{color:#475569;font-size:15px;margin:8px 0 0;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 0}
+.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:20px;color:#2563eb}
+.stat span{font-size:13px;color:#64748b}
+.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}
+.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}
+.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}
+footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}
+@media(max-width:480px){h1{font-size:22px}.dday{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>디데이 계산기</h1>
+<p class="sub">목표 날짜를 고르면 오늘 기준으로 며칠 남았는지, 또는 며칠 지났는지 바로 알려줍니다.</p>
+
+<div class="card">
+<div class="row">
+<div>
+<label for="title">이름 (선택)</label>
+<input id="title" type="text" placeholder="예: 시험, 여행, 기념일">
+</div>
+<div>
+<label for="date">목표 날짜</label>
+<input id="date" type="date">
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="result">
+<div class="dday" id="dday">D-?</div>
+<p id="desc">목표 날짜를 선택해 주세요.</p>
+</div>
+<div class="stats">
+<div class="stat"><b id="days">-</b><span>날짜 차이 (일)</span></div>
+<div class="stat"><b id="weeks">-</b><span>주 단위</span></div>
+<div class="stat"><b id="weekday">-</b><span>목표 날짜 요일</span></div>
+</div>
+</div>
+
+<!-- 광고 자리: AdSense 등 광고 코드를 여기에 삽입 -->
+<div class="ad" id="ad-slot">광고 자리</div>
+
+<!-- 제휴 링크 자리: 승인된 상품 링크로 교체 -->
+<div class="affiliate">
+일정 관리·플래너가 필요하다면
+<a href="#" id="affiliate-link" rel="nofollow sponsored">추천 도구 보기 →</a>
+</div>
+
+<footer>무료 온라인 디데이 계산 도구</footer>
+</div>
+
+<script>
+const titleEl=document.getElementById('title');
+const dateEl=document.getElementById('date');
+const ddayEl=document.getElementById('dday');
+const descEl=document.getElementById('desc');
+const daysEl=document.getElementById('days');
+const weeksEl=document.getElementById('weeks');
+const weekdayEl=document.getElementById('weekday');
+const WEEKDAYS=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+function startOfDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function fmtDate(d){return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';}
+function update(){
+  if(!dateEl.value){
+    ddayEl.textContent='D-?';descEl.textContent='목표 날짜를 선택해 주세요.';
+    daysEl.textContent='-';weeksEl.textContent='-';weekdayEl.textContent='-';return;
+  }
+  const parts=dateEl.value.split('-').map(Number);
+  const target=new Date(parts[0],parts[1]-1,parts[2]);
+  const today=startOfDay(new Date());
+  const diff=Math.round((target-today)/86400000);
+  const name=titleEl.value.trim();
+  const label=name?('「'+name+'」 '):'';
+  if(diff>0){
+    ddayEl.textContent='D-'+diff;
+    descEl.textContent=label+fmtDate(target)+'까지 '+diff.toLocaleString('ko-KR')+'일 남았습니다.';
+  }else if(diff===0){
+    ddayEl.textContent='D-DAY';
+    descEl.textContent=label+'오늘이 바로 '+fmtDate(target)+', 디데이입니다!';
+  }else{
+    ddayEl.textContent='D+'+Math.abs(diff);
+    descEl.textContent=label+fmtDate(target)+'로부터 '+Math.abs(diff).toLocaleString('ko-KR')+'일 지났습니다.';
+  }
+  daysEl.textContent=Math.abs(diff).toLocaleString('ko-KR')+'일';
+  const w=Math.floor(Math.abs(diff)/7),r=Math.abs(diff)%7;
+  weeksEl.textContent=w+'주'+(r?' '+r+'일':'');
+  weekdayEl.textContent=WEEKDAYS[target.getDay()];
+}
+titleEl.addEventListener('input',update);
+dateEl.addEventListener('change',update);
+dateEl.addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
