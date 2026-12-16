@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR 코드 생성기 — 링크·텍스트를 QR로 무료 변환</title>
+<meta name="description" content="링크나 텍스트를 입력하면 QR 코드를 바로 만들어주는 무료 도구입니다. 크기 선택과 PNG 다운로드 지원.">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#64748b;margin:0 0 20px;font-size:15px;line-height:1.6}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+textarea,input,select{width:100%;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+textarea:focus,input:focus,select:focus{outline:2px solid #2563eb;border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row>div{flex:1;min-width:140px}
+button{flex:1;min-width:130px;padding:12px;font-size:15px;font-weight:700;border:0;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer}
+button.ghost{background:#e2e8f0;color:#334155}
+button:disabled{opacity:.45;cursor:not-allowed}
+.qrbox{text-align:center;padding:10px 0 2px}
+.qrbox img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+.empty{color:#94a3b8;font-size:15px;padding:36px 10px;border:2px dashed #cbd5e1;border-radius:12px}
+.note{color:#64748b;font-size:13px;line-height:1.6;margin-top:12px}
+.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}
+.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}
+.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}
+footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}
+@media(max-width:480px){h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>QR 코드 생성기</h1>
+<p class="sub">링크(URL)나 텍스트를 입력하면 QR 코드를 만들어줍니다. 매장 안내, 명함, 와이파이 안내 등에 활용해 보세요.</p>
+
+<div class="card">
+<label for="text">링크 또는 텍스트</label>
+<textarea id="text" placeholder="예: https://example.com"></textarea>
+<div class="row">
+<div>
+<label for="size">QR 크기 (px)</label>
+<select id="size">
+<option value="200">200</option>
+<option value="300" selected>300</option>
+<option value="500">500</option>
+<option value="800">800</option>
+</select>
+</div>
+</div>
+<div class="row">
+<button id="makeBtn" type="button">QR 코드 만들기</button>
+<button id="downloadBtn" type="button" class="ghost" disabled>PNG 다운로드</button>
+</div>
+<p class="note">QR 이미지는 외부 QR 생성 API(api.qrserver.com)로 만들어지므로, 입력한 내용이 해당 서비스로 전송됩니다. 비밀번호 등 민감한 정보는 입력하지 마세요.</p>
+</div>
+
+<div class="card">
+<div class="qrbox" id="qrBox">
+<div class="empty">아직 만든 QR 코드가 없습니다.<br>위에 링크나 텍스트를 입력해 주세요.</div>
+</div>
+</div>
+
+<!-- 광고 자리: AdSense 등 광고 코드를 여기에 삽입 -->
+<div class="ad" id="ad-slot">광고 자리</div>
+
+<!-- 제휴 링크 자리: 승인된 상품 링크로 교체 -->
+<div class="affiliate">
+QR 인쇄·라벨 제작이 필요하다면
+<a href="#" id="affiliate-link" rel="nofollow sponsored">추천 도구 보기 →</a>
+</div>
+
+<footer>무료 온라인 QR 코드 생성 도구</footer>
+</div>
+
+<script>
+const textEl=document.getElementById('text');
+const sizeEl=document.getElementById('size');
+const qrBox=document.getElementById('qrBox');
+const downloadBtn=document.getElementById('downloadBtn');
+let currentUrl='';
+function qrUrl(){
+  const t=textEl.value.trim();
+  if(!t)return '';
+  const s=sizeEl.value;
+  return 'https://api.qrserver.com/v1/create-qr-code/?size='+s+'x'+s+'&margin=10&data='+encodeURIComponent(t);
+}
+function make(){
+  const url=qrUrl();
+  if(!url){
+    qrBox.innerHTML='<div class="empty">링크나 텍스트를 먼저 입력해 주세요.</div>';
+    downloadBtn.disabled=true;currentUrl='';return;
+  }
+  currentUrl=url;
+  qrBox.innerHTML='';
+  const img=document.createElement('img');
+  img.alt='생성된 QR 코드';
+  img.width=+sizeEl.value;img.height=+sizeEl.value;
+  img.src=url;
+  img.onerror=()=>{qrBox.innerHTML='<div class="empty">QR 코드를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.</div>';downloadBtn.disabled=true;};
+  img.onload=()=>{downloadBtn.disabled=false;};
+  qrBox.appendChild(img);
+}
+document.getElementById('makeBtn').addEventListener('click',make);
+sizeEl.addEventListener('change',()=>{if(currentUrl)make();});
+downloadBtn.addEventListener('click',async()=>{
+  if(!currentUrl)return;
+  try{
+    const res=await fetch(currentUrl);
+    if(!res.ok)throw new Error('fetch failed');
+    const blob=await res.blob();
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='qr-code.png';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  }catch{
+    window.open(currentUrl,'_blank','noopener');
+  }
+});
+</script>
+</body>
+</html>
