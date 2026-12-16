@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n vs Make in 2026: Execution Pricing &amp; Self-Hosting Compared</title>
+<meta name="description" content="n8n vs Make pricing compared for solo builders in 2026: n8n Community is free to self-host, Cloud Starter is €20/mo billed yearly for 2,500 executions, while Make Free gives 1,000 credits and Core costs $12/mo billed yearly. Prices checked December 17, 2026.">
+<link rel="canonical" href="https://geolab-biiiiz.github.io/webtools/saas/n8n-vs-make-2026.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="n8n vs Make in 2026: Execution Pricing &amp; Self-Hosting Compared">
+<meta property="og:url" content="https://geolab-biiiiz.github.io/webtools/saas/n8n-vs-make-2026.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is n8n cheaper than Make in 2026?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It depends on what you count. n8n Community Edition is free to self-host. On the cloud, n8n Starter is €20/mo billed yearly for 2,500 whole-workflow executions, while Make Core is $12/mo billed yearly for 10,000 module-action credits. Short workflows are cheaper on Make; long multi-step workflows usually cost less on n8n because one run counts as one execution no matter how many steps it has."}
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between an n8n execution and a Make credit?",
+      "acceptedAnswer": {"@type": "Answer", "text": "An n8n execution is one full run of a workflow from trigger to finish, regardless of how many nodes or steps it uses. A Make credit is consumed per module action, such as reading a row or sending a message. A 10-step workflow therefore costs 1 n8n execution but about 10 Make credits per run."}
+    }
+  ]
+}
+</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:780px;margin:40px auto;padding:0 20px;line-height:1.7;color:#1e293b}
+table{width:100%;border-collapse:collapse;margin:20px 0}
+th,td{border:1px solid #cbd5e1;padding:12px;text-align:left}
+th{background:#0f172a;color:#fff}
+.cta{display:inline-block;background:#2563eb;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700;margin:4px 8px 4px 0}
+.note{color:#64748b;font-size:14px}
+.crumb{font-size:14px;margin-bottom:8px}
+.crumb a{color:#2563eb;text-decoration:none}
+h2{margin-top:30px}
+</style>
+</head>
+<body>
+<p class="crumb"><a href="./">← Geolab SaaS Guides</a></p>
+<h1>n8n vs Make (2026): Execution Pricing vs Credit Pricing</h1>
+<p>Both tools build multi-step automations without a development team, but they charge on different meters. n8n bills per <strong>workflow execution</strong> (one full run, however many steps it has). Make bills per <strong>module action</strong> (each step inside a scenario costs one credit). That difference decides which tool is cheaper for your workflow shape.</p>
+<table>
+<tr><th>Metric</th><th>n8n</th><th>Make.com</th></tr>
+<tr><td>Free option</td><td>Community Edition: free, self-hosted, no execution meter; n8n Cloud has a trial but no permanent free cloud tier</td><td>Free: 1,000 credits/mo, 2 active scenarios, 15-minute minimum interval</td></tr>
+<tr><td>Entry paid plan</td><td>Cloud Starter: €20/mo billed annually (€24 monthly), 2,500 executions/mo, 5 concurrent executions</td><td>Core: $12/mo billed annually (25% off; $16 monthly), 10,000 credits/mo</td></tr>
+<tr><td>Solo production tier</td><td>Cloud Pro: €50/mo billed annually (€60 monthly), 10,000 executions/mo</td><td>Pro: $21/mo billed annually, 10,000 credits/mo, priority execution</td></tr>
+<tr><td>What counts as one unit</td><td>One full workflow run, unlimited steps</td><td>One module action (one step in a scenario)</td></tr>
+<tr><td>Users, workflows, integrations</td><td>Unlimited users, workflows and integrations on every plan</td><td>Unlimited users on paid plans; 3,500+ apps</td></tr>
+<tr><td>Self-hosting</td><td>Yes — the free Community Edition runs on your own server</td><td>No self-hosted edition for the core platform</td></tr>
+</table>
+<p><strong>Worked example.</strong> Suppose a 10-step workflow runs 2,000 times a month. On n8n that is 2,000 executions, which fits inside the Starter plan's 2,500. On Make it is about 20,000 credits — twice the 10,000 included in Core — so you would need a larger credit pack. Reverse it with a short 3-step workflow running 2,000 times: Make uses 6,000 credits and fits Core at $12/mo billed yearly, while n8n uses 2,000 executions and fits Starter at €20/mo billed yearly.</p>
+<p><strong>Caveat:</strong> Make's cheaper credit price is real — 10,000 module actions for $12/mo is hard to beat for short scenarios. n8n's execution meter rewards long workflows, AI-agent loops and code-heavy steps, where Make would charge one credit per action. n8n also says it charges only when a workflow runs from start to finish, so failed runs are not billed the same way.</p>
+<p><strong>Verdict:</strong> choose Make if you want a pure no-code visual builder, a generous 1,000-credit free tier and mostly short workflows. Choose n8n if you want free self-hosting, code steps and AI-agent workflows, or workflows with many steps where per-execution pricing wins.</p>
+<p><a class="cta" href="https://www.make.com">Try Make.com Free (1,000 credits/mo) →</a><a class="cta" href="https://n8n.io">Try n8n →</a></p>
+<p class="note">Prices checked December 17, 2026 on the official n8n.io and make.com pricing pages (annual billing rates; n8n prices shown in EUR and may be converted to USD at checkout). Prices may vary by region and billing period. This page currently contains no affiliate links. <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a></p>
+</body>
+</html>
