@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI 계산기 — 체질량지수와 비만도 확인</title>
+<meta name="description" content="키와 몸무게를 입력하면 BMI(체질량지수)와 저체중·정상·과체중·비만 구간, 정상 체중 범위를 알려주는 무료 계산기입니다.">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#64748b;margin:0 0 20px;font-size:15px;line-height:1.6}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+input{width:100%;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}
+input:focus{outline:2px solid #2563eb;border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>div{flex:1;min-width:150px}
+.result{text-align:center;padding:8px 0}
+.bmi{font-size:52px;font-weight:800;color:#2563eb;line-height:1.1}
+.category{display:inline-block;margin-top:8px;padding:6px 16px;border-radius:999px;font-size:15px;font-weight:700;background:#e2e8f0;color:#334155}
+.result p{color:#475569;font-size:15px;margin:12px 0 0;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+th,td{border:1px solid #e2e8f0;padding:10px 12px;text-align:left}
+th{background:#f1f5f9}
+tr.active td{background:#eff6ff;font-weight:700;color:#1d4ed8}
+.note{color:#64748b;font-size:13px;line-height:1.6;margin-top:12px}
+.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}
+.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}
+.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}
+footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}
+@media(max-width:480px){h1{font-size:22px}.bmi{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>BMI 계산기</h1>
+<p class="sub">키와 몸무게를 입력하면 BMI(체질량지수)와 비만도 구간을 바로 알려줍니다. 입력한 내용은 서버로 전송되지 않습니다.</p>
+
+<div class="card">
+<div class="row">
+<div>
+<label for="height">키 (cm)</label>
+<input id="height" type="number" inputmode="decimal" min="50" max="250" step="0.1" placeholder="예: 170">
+</div>
+<div>
+<label for="weight">몸무게 (kg)</label>
+<input id="weight" type="number" inputmode="decimal" min="10" max="300" step="0.1" placeholder="예: 65">
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="result">
+<div class="bmi" id="bmi">-</div>
+<div><span class="category" id="category">키와 몸무게를 입력해 주세요</span></div>
+<p id="desc"></p>
+</div>
+<table>
+<tr><th>구분</th><th>BMI 범위</th></tr>
+<tr data-cat="저체중"><td>저체중</td><td>18.5 미만</td></tr>
+<tr data-cat="정상"><td>정상</td><td>18.5 이상 ~ 23 미만</td></tr>
+<tr data-cat="과체중"><td>과체중</td><td>23 이상 ~ 25 미만</td></tr>
+<tr data-cat="비만"><td>비만</td><td>25 이상 ~ 30 미만</td></tr>
+<tr data-cat="고도비만"><td>고도비만</td><td>30 이상</td></tr>
+</table>
+<p class="note">대한비만학회 기준 구간입니다. BMI는 근육량·체형·연령을 반영하지 않으므로 참고용으로만 보시고, 건강 상태 판단은 의료 전문가와 상담하세요.</p>
+</div>
+
+<!-- 광고 자리: AdSense 등 광고 코드를 여기에 삽입 -->
+<div class="ad" id="ad-slot">광고 자리</div>
+
+<!-- 제휴 링크 자리: 승인된 상품 링크로 교체 -->
+<div class="affiliate">
+체중 관리·운동 용품이 필요하다면
+<a href="#" id="affiliate-link" rel="nofollow sponsored">추천 상품 보기 →</a>
+</div>
+
+<footer>무료 온라인 BMI 계산 도구</footer>
+</div>
+
+<script>
+const hEl=document.getElementById('height');
+const wEl=document.getElementById('weight');
+const bmiEl=document.getElementById('bmi');
+const catEl=document.getElementById('category');
+const descEl=document.getElementById('desc');
+const rows=document.querySelectorAll('tr[data-cat]');
+const COLORS={'저체중':'#dbeafe','정상':'#dcfce7','과체중':'#fef9c3','비만':'#ffedd5','고도비만':'#fee2e2'};
+function categoryOf(bmi){
+  if(bmi<18.5)return '저체중';
+  if(bmi<23)return '정상';
+  if(bmi<25)return '과체중';
+  if(bmi<30)return '비만';
+  return '고도비만';
+}
+function update(){
+  const h=parseFloat(hEl.value),w=parseFloat(wEl.value);
+  rows.forEach(r=>r.classList.remove('active'));
+  if(!(h>0)||!(w>0)){
+    bmiEl.textContent='-';
+    catEl.textContent='키와 몸무게를 입력해 주세요';
+    catEl.style.background='#e2e8f0';catEl.style.color='#334155';
+    descEl.textContent='';return;
+  }
+  const m=h/100;
+  const bmi=w/(m*m);
+  const cat=categoryOf(bmi);
+  bmiEl.textContent=bmi.toFixed(1);
+  catEl.textContent=cat;
+  catEl.style.background=COLORS[cat];catEl.style.color='#1e293b';
+  const low=(18.5*m*m).toFixed(1),high=(23*m*m).toFixed(1);
+  descEl.textContent='키 '+h+'cm 기준 정상 체중 범위는 약 '+low+'kg ~ '+high+'kg입니다.';
+  rows.forEach(r=>{if(r.dataset.cat===cat)r.classList.add('active');});
+}
+hEl.addEventListener('input',update);
+wEl.addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
