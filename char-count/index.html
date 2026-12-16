@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수 세기 — 공백 포함/제외, 단어·줄·바이트</title>
+<meta name="description" content="텍스트를 붙여넣으면 글자수(공백 포함/제외), 단어수, 줄수, 바이트수를 실시간으로 세어주는 무료 도구입니다.">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:#64748b;margin:0 0 20px;font-size:15px}
+textarea{width:100%;min-height:220px;padding:14px;font-size:16px;line-height:1.6;border:1px solid #cbd5e1;border-radius:12px;resize:vertical;background:#fff}
+textarea:focus{outline:2px solid #2563eb;border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:24px;color:#2563eb}
+.stat span{font-size:13px;color:#64748b}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{flex:1;min-width:120px;padding:12px;font-size:15px;font-weight:700;border:0;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer}
+button.ghost{background:#e2e8f0;color:#334155}
+.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}
+.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}
+.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}
+footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}
+@media(max-width:480px){h1{font-size:22px}.stat b{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>글자수 세기</h1>
+<p class="sub">텍스트를 입력하면 실시간으로 세어줍니다. 입력한 내용은 서버로 전송되지 않습니다.</p>
+
+<textarea id="text" placeholder="여기에 텍스트를 입력하거나 붙여넣으세요"></textarea>
+
+<div class="stats">
+<div class="stat"><b id="withSpace">0</b><span>글자수 (공백 포함)</span></div>
+<div class="stat"><b id="noSpace">0</b><span>글자수 (공백 제외)</span></div>
+<div class="stat"><b id="words">0</b><span>단어수</span></div>
+<div class="stat"><b id="lines">0</b><span>줄수</span></div>
+<div class="stat"><b id="bytes">0</b><span>바이트 (UTF-8)</span></div>
+<div class="stat"><b id="sentences">0</b><span>문장수</span></div>
+</div>
+
+<div class="row">
+<button id="copyBtn" type="button">텍스트 복사</button>
+<button id="clearBtn" type="button" class="ghost">지우기</button>
+</div>
+
+<!-- 광고 자리: AdSense 등 광고 코드를 여기에 삽입 -->
+<div class="ad" id="ad-slot">광고 자리</div>
+
+<!-- 제휴 링크 자리: 승인된 상품 링크로 교체 -->
+<div class="affiliate">
+글쓰기·업무 자동화에 관심 있다면
+<a href="#" id="affiliate-link" rel="nofollow sponsored">추천 도구 보기 →</a>
+</div>
+
+<footer>무료 온라인 글자수 세기 도구</footer>
+</div>
+
+<script>
+const ta=document.getElementById('text');
+const els={withSpace:document.getElementById('withSpace'),noSpace:document.getElementById('noSpace'),words:document.getElementById('words'),lines:document.getElementById('lines'),bytes:document.getElementById('bytes'),sentences:document.getElementById('sentences')};
+const fmt=n=>n.toLocaleString('ko-KR');
+function update(){
+  const t=ta.value;
+  els.withSpace.textContent=fmt([...t].length);
+  els.noSpace.textContent=fmt([...t.replace(/\s/g,'')].length);
+  const w=t.trim()?t.trim().split(/\s+/).length:0;
+  els.words.textContent=fmt(w);
+  els.lines.textContent=fmt(t?t.split('\n').length:0);
+  els.bytes.textContent=fmt(new TextEncoder().encode(t).length);
+  const s=t.split(/[.!?。！？]+/).filter(x=>x.trim()).length;
+  els.sentences.textContent=fmt(t.trim()?s:0);
+}
+ta.addEventListener('input',update);
+document.getElementById('clearBtn').addEventListener('click',()=>{ta.value='';update();ta.focus();});
+document.getElementById('copyBtn').addEventListener('click',async e=>{
+  if(!ta.value)return;
+  try{await navigator.clipboard.writeText(ta.value);e.target.textContent='복사 완료!';}
+  catch{ta.select();document.execCommand('copy');e.target.textContent='복사 완료!';}
+  setTimeout(()=>e.target.textContent='텍스트 복사',1500);
+});
+update();
+</script>
+</body>
+</html>
