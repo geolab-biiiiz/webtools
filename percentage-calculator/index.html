@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퍼센트 계산기 — 비율, 증감률, 할인 계산</title><meta name="description" content="기준값의 몇 퍼센트, 증감률, 할인 가격을 한 번에 계산하는 무료 퍼센트 계산기입니다."><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}.wrap{max-width:780px;margin:0 auto;padding:24px 16px 48px}h1{font-size:26px;margin:8px 0 4px}.sub{color:#64748b;margin:0 0 20px;font-size:15px}label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}input,textarea,select{width:100%;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}textarea{min-height:180px;line-height:1.6;resize:vertical;font-family:ui-monospace,monospace}input:focus,textarea:focus,select:focus{outline:2px solid #2563eb;border-color:transparent}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}.stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center}.stat b{display:block;font-size:22px;color:#2563eb;word-break:break-all}.stat span{font-size:13px;color:#64748b}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{flex:1;min-width:110px;padding:12px;font-size:15px;font-weight:700;border:0;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer}button.ghost{background:#e2e8f0;color:#334155}button.active{background:#1d4ed8}.big{font-size:64px;font-weight:800;text-align:center;color:#2563eb;margin:20px 0;font-variant-numeric:tabular-nums}.phase{text-align:center;font-size:18px;font-weight:700}.err{color:#dc2626;font-size:14px;margin-top:10px;min-height:20px}.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}@media(max-width:480px){h1{font-size:22px}.big{font-size:48px}}</style></head>
+<body><div class="wrap"><h1>퍼센트 계산기</h1><p class="sub">기준값과 비교값·비율을 넣으면 다섯 가지 계산을 한 번에 보여줍니다.</p>
+<label>기준값</label><input id="a" type="number" placeholder="예: 200">
+<label>비교값 / 비율 (%)</label><input id="b" type="number" placeholder="예: 50">
+<div class="stats">
+<div class="stat"><b id="r1">-</b><span>기준값의 비율만큼</span></div>
+<div class="stat"><b id="r2">-</b><span>비교값은 기준값의 몇 %</span></div>
+<div class="stat"><b id="r3">-</b><span>기준값에서 비교값으로 증감률</span></div>
+<div class="stat"><b id="r4">-</b><span>비율만큼 증가</span></div>
+<div class="stat"><b id="r5">-</b><span>비율만큼 감소(할인)</span></div>
+</div>
+<!-- 광고 자리: AdSense 등 광고 코드를 여기에 삽입 -->
+<div class="ad" id="ad-slot">광고 자리</div>
+<!-- 제휴 링크 자리: 승인된 상품 링크로 교체 (href="#" 플레이스홀더) -->
+<div class="affiliate" id="affiliate-link"><a href="#" rel="nofollow sponsored">추천 상품 보러 가기</a></div>
+<footer>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</footer>
+</div><script>const $=id=>document.getElementById(id);const fmt=n=>isFinite(n)?(Math.round(n*100)/100).toLocaleString():'-';
+function calc(){const a=parseFloat($('a').value),b=parseFloat($('b').value);
+$('r1').textContent=fmt(a*b/100);$('r2').textContent=isFinite(b/a*100)?fmt(b/a*100)+'%':'-';
+$('r3').textContent=isFinite((b-a)/a*100)?fmt((b-a)/a*100)+'%':'-';
+$('r4').textContent=fmt(a*(1+b/100));$('r5').textContent=fmt(a*(1-b/100));}
+$('a').oninput=$('b').oninput=calc;</script></body></html>
