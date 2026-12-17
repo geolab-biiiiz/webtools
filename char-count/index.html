@@ -85,5 +85,12 @@ document.getElementById('copyBtn').addEventListener('click',async e=>{
 });
 update();
 </script>
+
+<section id="paid-intent" style="max-width:640px;margin:24px auto;padding:16px;border:1px solid #ddd;border-radius:12px;text-align:center;font-family:inherit">
+<p style="margin:0 0 10px">이 도구의 유료 버전이 나오면 써보시겠어요?</p>
+<button id="paid-intent-btn" type="button" style="padding:10px 18px;border:0;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer">유료 버전이 나오면 알려주세요</button>
+<p id="paid-intent-msg" style="display:none;margin:10px 0 0;color:#555">관심 표시 감사합니다. 아직 유료 버전은 준비 중이며, 출시되면 이 페이지에서 안내하겠습니다.</p>
+</section>
+<script>(function(){var k='paid_intent_char-count';var b=document.getElementById('paid-intent-btn');var m=document.getElementById('paid-intent-msg');if(!b)return;b.addEventListener('click',function(){try{var n=parseInt(localStorage.getItem(k)||'0',10)+1;localStorage.setItem(k,String(n));localStorage.setItem(k+'_last',new Date().toISOString());}catch(e){}m.style.display='block';b.disabled=true;b.textContent='관심 표시 완료';});})();</script>
 </body>
 </html>
