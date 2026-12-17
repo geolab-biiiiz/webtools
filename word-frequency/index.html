@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단어 빈도 분석 — 자주 나오는 단어 순위</title><meta name="description" content="텍스트를 붙여 넣으면 단어별 등장 횟수와 순위를 분석합니다."><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}.wrap{max-width:780px;margin:0 auto;padding:24px 16px 48px}h1{font-size:26px;margin:8px 0 4px}.sub{color:#64748b;margin:0 0 20px;font-size:15px;line-height:1.5}label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}input,textarea,select{width:100%;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}textarea{min-height:160px;line-height:1.6;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #2563eb;border-color:transparent}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}.stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center}.stat b{display:block;font-size:21px;color:#2563eb;word-break:break-all}.stat span{font-size:13px;color:#64748b}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{flex:1;min-width:110px;padding:12px;font-size:15px;font-weight:700;border:0;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer}button.ghost{background:#e2e8f0;color:#334155}.big{font-size:56px;font-weight:800;text-align:center;color:#2563eb;margin:20px 0;font-variant-numeric:tabular-nums}.balls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.ball{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:17px}.list{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 16px;margin:14px 0}.list div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:15px}.list div:last-child{border-bottom:0}.note{font-size:13px;color:#64748b;line-height:1.6}.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}@media(max-width:480px){h1{font-size:22px}.big{font-size:42px}.ball{width:38px;height:38px}}</style></head>
+<body><div class="wrap"><h1>단어 빈도 분석</h1><p class="sub">텍스트를 붙여 넣으면 자주 나오는 단어 순위를 보여줍니다.</p><label>분석할 텍스트</label><textarea id="src" placeholder="여기에 텍스트를 붙여 넣으세요"></textarea><div class="stats"><div class="stat"><b id="total">0</b><span>전체 단어</span></div><div class="stat"><b id="uniq">0</b><span>서로 다른 단어</span></div><div class="stat"><b id="chars">0</b><span>글자 수(공백 제외)</span></div></div><div class="list" id="out"></div>
+<!-- 광고 자리: AdSense 등 광고 코드를 여기에 삽입 -->
+<div class="ad" id="ad-slot">광고 자리</div>
+<!-- 제휴 링크 자리: 승인된 상품 링크로 교체 (href="#" 플레이스홀더) -->
+<div class="affiliate"><a id="affiliate-link" href="#" rel="nofollow sponsored">추천 상품 보러 가기</a></div>
+<footer>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</footer>
+</div><script>const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function calc(){const s=$('src').value;
+const tokens=s.toLowerCase().match(/[0-9a-z\u3131-\u318e\uac00-\ud7a3]+/g)||[];
+const map=new Map();tokens.forEach(t=>map.set(t,(map.get(t)||0)+1));
+$('total').textContent=tokens.length.toLocaleString();
+$('uniq').textContent=map.size.toLocaleString();
+$('chars').textContent=s.replace(/\s/g,'').length.toLocaleString();
+const top=[...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,30);
+$('out').innerHTML=top.map((e,i)=>'<div><span>'+(i+1)+'. '+esc(e[0])+'</span><b>'+e[1]+'회 ('+(tokens.length?(e[1]/tokens.length*100).toFixed(1):0)+'%)</b></div>').join('');}
+$('src').oninput=calc;</script></body></html>
