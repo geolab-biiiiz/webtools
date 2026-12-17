@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연봉 실수령액 계산기 — 2026년 요율 기준</title><meta name="description" content="2026년 4대보험 요율과 소득세를 반영한 연봉 실수령액 근사 계산기입니다."><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b}.wrap{max-width:780px;margin:0 auto;padding:24px 16px 48px}h1{font-size:26px;margin:8px 0 4px}.sub{color:#64748b;margin:0 0 20px;font-size:15px;line-height:1.5}label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}input,textarea,select{width:100%;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff}textarea{min-height:160px;line-height:1.6;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #2563eb;border-color:transparent}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}.stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center}.stat b{display:block;font-size:21px;color:#2563eb;word-break:break-all}.stat span{font-size:13px;color:#64748b}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{flex:1;min-width:110px;padding:12px;font-size:15px;font-weight:700;border:0;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer}button.ghost{background:#e2e8f0;color:#334155}.big{font-size:56px;font-weight:800;text-align:center;color:#2563eb;margin:20px 0;font-variant-numeric:tabular-nums}.balls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.ball{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:17px}.list{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 16px;margin:14px 0}.list div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:15px}.list div:last-child{border-bottom:0}.note{font-size:13px;color:#64748b;line-height:1.6}.ad{margin:28px 0;padding:28px 16px;border:2px dashed #cbd5e1;border-radius:12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff}.affiliate{margin:16px 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font-size:15px}.affiliate a{color:#2563eb;font-weight:700;text-decoration:none}footer{color:#94a3b8;font-size:13px;text-align:center;margin-top:24px}@media(max-width:480px){h1{font-size:22px}.big{font-size:42px}.ball{width:38px;height:38px}}</style></head>
+<body><div class="wrap"><h1>연봉 실수령액 계산기</h1><p class="sub">연봉을 넣으면 4대보험과 소득세를 뺀 월 실수령액을 추정합니다.</p><label>연봉 (원, 세전)</label><input id="annual" type="number" placeholder="예: 50000000"><label>월 비과세액 (원, 식대 등)</label><input id="nontax" type="number" value="200000"><label>부양가족 수 (본인 포함)</label><input id="family" type="number" min="1" value="1"><div class="stats"><div class="stat"><b id="net">-</b><span>월 실수령액(추정)</span></div><div class="stat"><b id="gross">-</b><span>월 급여(세전)</span></div><div class="stat"><b id="deduct">-</b><span>월 공제 합계</span></div></div><div class="list" id="detail"></div><p class="note">2026년 기준 근로자 부담 요율: 국민연금 4.75%(기준소득월액 상한 659만원 적용), 건강보험 3.595%, 장기요양보험 건강보험료의 13.14%, 고용보험 0.9%. 소득세는 근로소득공제·기본공제(1인 150만원)·근로소득세액공제를 단순 반영한 근사치이며, 지방소득세(소득세의 10%)를 포함합니다. 실제 급여명세서와 다를 수 있으니 참고용으로만 사용하세요.</p>
+<!-- 광고 자리: AdSense 등 광고 코드를 여기에 삽입 -->
+<div class="ad" id="ad-slot">광고 자리</div>
+<!-- 제휴 링크 자리: 승인된 상품 링크로 교체 (href="#" 플레이스홀더) -->
+<div class="affiliate"><a id="affiliate-link" href="#" rel="nofollow sponsored">추천 상품 보러 가기</a></div>
+<footer>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</footer>
+</div><script>const $=id=>document.getElementById(id);const won=n=>isFinite(n)?Math.round(n).toLocaleString()+'원':'-';
+function earnedDeduction(a){if(a<=5000000)return a*0.7;if(a<=15000000)return 3500000+(a-5000000)*0.4;
+if(a<=45000000)return 7500000+(a-15000000)*0.15;if(a<=100000000)return 12000000+(a-45000000)*0.05;
+return Math.min(20000000,14750000+(a-100000000)*0.02);}
+function taxRate(base){const t=[[14000000,0.06,0],[50000000,0.15,1260000],[88000000,0.24,5760000],
+[150000000,0.35,15440000],[300000000,0.38,19940000],[500000000,0.40,25940000],[1000000000,0.42,35940000],[Infinity,0.45,65940000]];
+for(const r of t){if(base<=r[0])return Math.max(0,base*r[1]-r[2]);}return 0;}
+function calc(){const annual=parseFloat($('annual').value);const nt=parseFloat($('nontax').value)||0;
+const fam=Math.max(1,parseInt($('family').value)||1);
+if(!isFinite(annual)||annual<=0){$('net').textContent=$('gross').textContent=$('deduct').textContent='-';$('detail').innerHTML='';return;}
+const monthly=annual/12;const taxable=Math.max(0,monthly-nt);
+const pensionBase=Math.min(6590000,Math.max(410000,Math.floor(taxable/1000)*1000));
+const pension=pensionBase*0.0475;const health=taxable*0.03595;const care=health*0.1314;const employ=taxable*0.009;
+const annualTaxable=Math.max(0,annual-nt*12);
+const base=Math.max(0,annualTaxable-earnedDeduction(annualTaxable)-1500000*fam-(pension+health+care+employ)*12);
+let incomeTax=taxRate(base);
+const creditLimit=annualTaxable<=33000000?740000:annualTaxable<=70000000?660000:500000;
+incomeTax=Math.max(0,incomeTax-Math.min(incomeTax*0.55,creditLimit));
+const monthlyTax=incomeTax*1.1/12;
+const total=pension+health+care+employ+monthlyTax;
+$('gross').textContent=won(monthly);$('deduct').textContent=won(total);$('net').textContent=won(monthly-total);
+$('detail').innerHTML=[['국민연금',pension],['건강보험',health],['장기요양보험',care],['고용보험',employ],['소득세+지방소득세',monthlyTax]]
+.map(r=>'<div><span>'+r[0]+'</span><b>'+won(r[1])+'</b></div>').join('');}
+['annual','nontax','family'].forEach(id=>$(id).oninput=calc);</script></body></html>
